@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>geodm1980</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef2ee; --surface:#ffffff; --surface2:#f4f8f4; --ink:#15241b; --muted:#5b6f62;
+    --line:#d8e2d9; --primary:#0b5d3b; --primary2:#0e7a4c; --primary-ink:#ffffff;
+    --gold:#b98a1c; --gold-soft:#f7ecd2; --fail:#c62828; --fail-bg:#fdecec;
+    --pass:#0b5d3b; --pass-bg:#e4f2e8; --absent:#8a6d1a; --absent-bg:#faf0d2;
+    --shadow:0 10px 30px rgba(11,60,38,.12); --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1410; --surface:#152019; --surface2:#1a2920; --ink:#e9f2ec; --muted:#a7bcae;
+      --line:#2a3d31; --primary:#14532d; --primary2:#1d7a4c; --gold:#d9ab3c; --gold-soft:#2c2716;
+      --fail:#ff8a80; --fail-bg:#3a1d1d; --pass:#7fd6a8; --pass-bg:#173325;
+      --absent:#e8c96a; --absent-bg:#332b14; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Kalpurush','Hind Siliguri','Noto Sans Bengali',sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1260px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- header ---------- */
+  header.band{
+    background:linear-gradient(160deg,#083d27 0%,#0b5d3b 55%,#0e7a4c 100%);
+    color:#fff; border-bottom:4px solid var(--gold);
+    padding:30px 16px 26px; text-align:center;
+  }
+  header.band .site-name{font-size:17px;font-weight:700;letter-spacing:.14em;color:#f2d98c}
+  header.band .est{font-size:15px;letter-spacing:.04em;color:#cfe8d8;margin-top:2px}
+  header.band h1{margin:4px 0 2px;font-size:clamp(26px,5.4vw,42px);line-height:1.25;font-weight:700}
+  header.band .exam{
+    display:inline-block;margin-top:10px;padding:4px 18px;border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;font-size:clamp(16px,3.4vw,20px);background:rgba(255,255,255,.10);
+  }
+
+  /* ---------- cards & sections ---------- */
+  section.card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-top:22px;
+  }
+  section.card h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+  section.card .sub{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .chip{
+    min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--surface2);color:var(--ink);font-size:16.5px;transition:background .15s,border-color .15s;
+  }
+  .chip:hover{border-color:var(--primary2)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
+  .chip-label{font-size:15px;color:var(--muted);margin:0 0 2px}
+
+  /* ---------- search ---------- */
+  .search-row{display:flex;gap:10px}
+  .search-box{position:relative;flex:1}
+  .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+  .search-box input{
+    width:100%;min-height:56px;padding:12px 16px 12px 46px;border:2px solid var(--line);
+    border-radius:14px;background:var(--surface2);color:var(--ink);font-size:19px;outline:none;
+  }
+  .search-box input:focus{border-color:var(--primary2)}
+  .btn-primary{
+    min-height:56px;padding:12px 26px;border:none;border-radius:14px;background:var(--primary);
+    color:var(--primary-ink);font-size:18px;font-weight:700;white-space:nowrap;
+  }
+  .btn-primary:hover{background:var(--primary2)}
+  .search-meta{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+  .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
+  .result-card{
+    text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;
+    padding:14px 16px;color:var(--ink);min-height:44px;width:100%;
+  }
+  .result-card:hover{border-color:var(--primary2)}
+  .result-card .rname{font-size:19px;font-weight:700;line-height:1.35}
+  .result-card .rmeta{color:var(--muted);font-size:15px;margin-top:2px}
+  .result-card .rstats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:15.5px}
+  .badge{display:inline-block;padding:1px 10px;border-radius:999px;font-size:14px;font-weight:700}
+  .badge.pass{background:var(--pass-bg);color:var(--pass)}
+  .badge.fail{background:var(--fail-bg);color:var(--fail)}
+  .badge.absent{background:var(--absent-bg);color:var(--absent)}
+  .empty{padding:22px 10px;text-align:center;color:var(--muted);font-size:16.5px}
+
+  /* ---------- class summary cards ---------- */
+  .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:6px}
+  .class-card{
+    text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;
+    padding:16px 18px;color:var(--ink);width:100%;min-height:44px;
+  }
+  .class-card:hover{border-color:var(--primary2)}
+  .class-card h3{margin:0 0 8px;font-size:21px}
+  .class-card .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+  .class-card .nums b{display:block;font-size:21px;line-height:1.2}
+  .class-card .nums span{font-size:13.5px;color:var(--muted)}
+  .class-card .topper{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15.5px}
+  .class-card .topper b{color:var(--gold)}
+
+  /* ---------- full result table ---------- */
+  .table-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{min-height:44px;padding:8px 18px;border:none;background:var(--surface2);color:var(--ink);font-size:15.5px}
+  .seg button.active{background:var(--primary);color:var(--primary-ink);font-weight:700}
+  .stats-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 14px;font-size:16px}
+  .stats-row b{font-size:18px}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.result{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}
+  table.result th,table.result td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  table.result thead th{background:var(--primary);color:#fff;font-weight:700;position:sticky;top:0;z-index:1;white-space:normal;line-height:1.35}
+  table.result td.name,table.result th.name{text-align:left;white-space:normal;min-width:118px}
+  table.result tbody tr{cursor:pointer}
+  table.result tbody tr:nth-child(even){background:var(--surface2)}
+  table.result tbody tr:hover{background:var(--pass-bg)}
+  table.result tr.absent-row{color:var(--muted)}
+  td.fail-mark{color:var(--fail);font-weight:700}
+  td.grade-f{color:var(--fail);font-weight:700}
+  .legend{margin:12px 2px 0;color:var(--muted);font-size:14.5px}
+  .legend .fail-mark{color:var(--fail);font-weight:700}
+  @media (max-width:900px){
+    table.result .subj,table.result .division,table.result .comment{display:none}
+    table.result{font-size:15px}
+    table.result th,table.result td{padding:9px 6px}
+    table.result td.name,table.result th.name{min-width:0}
+    .table-scroll{overflow-x:visible}
+  }
+  @media (max-width:560px){
+    .search-row{flex-direction:column}
+    .btn-primary{width:100%}
+    section.card{padding:16px 14px}
+    .class-card .nums{grid-template-columns:repeat(4,1fr)}
+  }
+
+  /* ---------- marksheet overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(6,20,13,.92);
+    overflow-y:auto;padding:18px 12px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:none;
+  }
+  .overlay.open{display:block}
+  .sheet-actions{
+    max-width:820px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+  }
+  .sheet-actions .group{display:flex;gap:10px;flex-wrap:wrap}
+  .sheet-hint{max-width:820px;margin:-6px auto 14px;color:#e6f2ea;font-size:15px;text-align:left}
+  .btn{
+    min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:17px;font-weight:700;
+  }
+  .btn.solid{background:var(--primary);border-color:var(--primary);color:#fff}
+  .btn.solid:hover{background:var(--primary2)}
+
+  .sheet{
+    max-width:820px;margin:0 auto;background:#fff;color:#14231b;border-radius:6px;
+    border:2.5px solid #0b5d3b;outline:1px solid #b98a1c;outline-offset:-9px;
+    padding:34px 38px 30px;box-shadow:0 24px 60px rgba(0,0,0,.4);
+    font-family:'Kalpurush','Hind Siliguri','Noto Sans Bengali',sans-serif;
+  }
+  .sheet .inst{text-align:center}
+  .sheet .inst .est{font-size:14.5px;color:#4c5f52}
+  .sheet .inst h2{margin:2px 0 0;font-size:clamp(23px,5vw,32px);line-height:1.3;color:#083d27}
+  .sheet .inst .exam{font-size:18px;margin-top:2px}
+  .sheet .doc-title{
+    text-align:center;margin:16px auto 4px;font-size:21px;font-weight:700;color:#0b5d3b;
+    border-top:1.5px solid #b98a1c;border-bottom:1.5px solid #b98a1c;padding:5px 0;max-width:340px;
+  }
+  .sheet .absent-banner{
+    text-align:center;margin:14px 0 4px;padding:8px;border:1.5px dashed #b98a1c;border-radius:10px;
+    background:#faf0d2;color:#7a5c10;font-size:19px;font-weight:700;
+  }
+  .sheet .info{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin:16px 0 6px;font-size:17.5px}
+  .sheet .info div{display:flex;gap:8px}
+  .sheet .info .k{color:#4c5f52;min-width:104px}
+  .sheet .info .v{font-weight:700}
+  table.marks{border-collapse:collapse;width:100%;margin-top:14px;font-size:17px}
+  table.marks th,table.marks td{border:1px solid #9db8a6;padding:8px 12px}
+  table.marks thead th{background:#0b5d3b;color:#fff;text-align:center}
+  table.marks td.subj{text-align:left}
+  table.marks td.num,table.marks td.status,table.marks td.grade{text-align:center}
+  table.marks td.grade{font-weight:700}
+  table.marks td.grade-f{color:#c62828}
+  table.marks td.fail-mark{color:#c62828;font-weight:700}
+  table.marks .st-pass{color:#0b5d3b;font-weight:700}
+  table.marks .st-fail{color:#c62828;font-weight:700}
+  table.marks tfoot td{background:#eef5ef;font-weight:700}
+  .sheet .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;text-align:center}
+  .sheet .summary .box{border:1.5px solid #0b5d3b;border-radius:12px;padding:10px 6px;background:#f4f8f4}
+  .sheet .summary .box .k{font-size:14.5px;color:#4c5f52}
+  .sheet .summary .box .v{font-size:25px;font-weight:700;line-height:1.25;color:#083d27}
+  .sheet .summary .box .v.red{color:#c62828}
+  .sheet .note{margin:14px 2px 0;font-size:14.5px;color:#4c5f52}
+  .sheet .signs{display:flex;justify-content:space-between;gap:20px;margin-top:52px;font-size:16px}
+  .sheet .signs div{border-top:1.5px solid #14231b;padding-top:6px;min-width:170px;text-align:center}
+  @media (max-width:560px){
+    .sheet{padding:24px 18px 22px;outline-offset:-6px}
+    .sheet .info{grid-template-columns:1fr}
+    .sheet .summary{grid-template-columns:repeat(2,1fr)}
+    .sheet .signs div{min-width:130px}
+    table.marks{font-size:16px}
+    table.marks th,table.marks td{padding:7px 8px}
+  }
+
+  /* ---------- year selector + upload ---------- */
+  .year-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .year-row h2{margin:0}
+  .year-row .chips{margin:0}
+  .btn.small{min-height:44px;padding:8px 16px;font-size:15.5px}
+  .btn.danger{color:var(--fail);border-color:var(--fail)}
+  .table-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .table-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .print-head{display:none;text-align:center;margin-bottom:10px}
+  .print-head .est{font-size:13px;color:#4c5f52}
+  .print-head .inst-name{font-size:24px;font-weight:700;color:#083d27;line-height:1.3}
+  .print-head .exam-line{font-size:16px}
+  .upload-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 14px}
+  .upload-grid label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15.5px}
+  .upload-grid input,.upload-grid select{
+    min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;
+    background:var(--surface2);color:var(--ink);font-size:17px;outline:none;width:100%;
+  }
+  .upload-grid input:focus,.upload-grid select:focus{border-color:var(--primary2)}
+  .upload-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .upload-actions .btn{min-height:52px}
+  .upload-file-name{margin:10px 0 0;color:var(--muted);font-size:15px}
+  .upload-status{
+    display:none;margin:14px 0 0;padding:14px 16px;border-radius:12px;
+    font-size:16px;white-space:pre-line;line-height:1.6;
+  }
+  .upload-status.success{background:var(--pass-bg);color:var(--pass);border:1.5px solid var(--pass)}
+  .upload-status.error{background:var(--fail-bg);color:var(--fail);border:1.5px solid var(--fail)}
+  .upload-status.info{background:var(--surface2);color:var(--muted);border:1.5px solid var(--line)}
+  .upload-help{margin:16px 0 0;padding-left:22px;color:var(--muted);font-size:15.5px}
+  .upload-help li{margin:5px 0}
+  .upload-help b{color:var(--ink)}
+  #uploadList{margin-top:18px}
+  #uploadList h3{margin:0 0 10px;font-size:19px}
+  .upload-empty{margin:0;color:var(--muted);font-size:15.5px}
+  .upload-item{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--surface2);margin-bottom:8px;font-size:16px;
+  }
+  .upload-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+  @media (max-width:560px){
+    .upload-actions .btn{flex:1}
+    .table-actions .btn{flex:1;padding:8px 10px}
+  }
+
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14.5px}
+
+  @media (max-width:560px){
+    .sheet-actions .group{flex:1}
+    .sheet-actions .group .btn{flex:1;padding:10px 12px}
+  }
+
+  /* ---------- print: only the marksheet, clean A4 ---------- */
+  @page{size:A4 portrait;margin:12mm}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;padding:0}
+    header.band,main,footer,.sheet-actions,.sheet-hint{display:none !important}
+    .overlay{position:static;background:none;padding:0;overflow:visible}
+    .overlay:not(.open){display:none !important}
+    .sheet{
+      box-shadow:none;max-width:none;width:100%;border-radius:0;
+      padding:22px 26px 18px;page-break-inside:avoid;break-inside:avoid;
+    }
+    .sheet .signs{margin-top:44px}
+  }
+  /* ---------- print: full class result sheet, A4 landscape ---------- */
+  #tableCard{page:result-sheet}
+  @page result-sheet{size:A4 landscape;margin:8mm}
+  @media print{
+    body.print-class header.band,body.print-class footer,body.print-class .overlay{display:none !important}
+    body.print-class main{display:block !important}
+    body.print-class section.card{display:none !important}
+    body.print-class #tableCard{display:block !important;box-shadow:none;border:none;padding:0;margin:0}
+    body.print-class .wrap{max-width:none;padding:0}
+    body.print-class .print-head{display:block}
+    body.print-class #tableChips,body.print-class .seg,
+    body.print-class .table-actions,body.print-class #tableCard .sub{display:none !important}
+    body.print-class .table-scroll{overflow:visible;border:none}
+    body.print-class table.result{font-size:10.5px}
+    body.print-class table.result th,body.print-class table.result td{padding:3px 2px}
+    body.print-class table.result .subj,body.print-class table.result .division,
+    body.print-class table.result .comment{display:table-cell !important}
+    body.print-class table.result td.name,body.print-class table.result th.name{min-width:0}
+    body.print-class table.result thead th{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="site-name">geodm1980</div>
+  <div class="est">স্থাপিত : ১৯৮০</div>
+  <h1>ঘোগাদহ ঈদগাহ ওসমানিয়া দাখিল মাদ্রাসা</h1>
+  <div class="exam" id="examPill">বার্ষিক পরীক্ষার ফলাফল-২০২৬</div>
+</header>
+
+<main class="wrap">
+
+  <!-- Year selector -->
+  <section class="card">
+    <div class="year-row">
+      <h2>শিক্ষাবর্ষ</h2>
+      <div class="chips" id="yearChips" role="group" aria-label="শিক্ষাবর্ষ বাছুন"></div>
+      <button class="btn solid small" id="goUploadBtn" type="button">নতুন বছরের ডাটাবেস আপলোড</button>
+    </div>
+  </section>
+
+  <!-- Search / marksheet finder -->
+  <section class="card" id="searchCard">
+    <h2>মার্কশিট খুঁজুন</h2>
+    <p class="sub">শ্রেণি বেছে শিক্ষার্থীর নাম বা রোল লিখে খুঁজুন — নামের ওপর চাপ দিলেই ব্যক্তিগত মার্কশিট আসবে।</p>
+    <p class="chip-label">শ্রেণি</p>
+    <div class="chips" id="searchChips" role="group" aria-label="খোঁজার শ্রেণি"></div>
+    <form class="search-row" id="searchForm">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="searchInput" type="search" inputmode="search" autocomplete="off"
+               placeholder="শিক্ষার্থীর নাম বা রোল লিখুন…" aria-label="শিক্ষার্থীর নাম বা রোল" />
+      </div>
+      <button class="btn-primary" type="submit">খুঁজুন</button>
+    </form>
+    <p class="search-meta" id="searchMeta"></p>
+    <div class="results" id="searchResults"></div>
+  </section>
+
+  <!-- Class summaries -->
+  <section class="card">
+    <h2>শ্রেণি অনুযায়ী ফলাফল</h2>
+    <p class="sub">কোনো শ্রেণির ওপর চাপ দিলে সেই শ্রেণির পূর্ণ ফলাফলের তালিকা নিচে আসবে।</p>
+    <div class="class-grid" id="classGrid"></div>
+  </section>
+
+  <!-- Full class result table -->
+  <section class="card" id="tableCard">
+    <div class="print-head" id="printHead">
+      <div class="est">স্থাপিত : ১৯৮০</div>
+      <div class="inst-name">ঘোগাদহ ঈদগাহ ওসমানিয়া দাখিল মাদ্রাসা</div>
+      <div class="exam-line" id="printExamLine">বার্ষিক পরীক্ষার ফলাফল-২০২৬</div>
+    </div>
+    <h2 id="tableTitle">শ্রেণির পূর্ণ ফলাফল</h2>
+    <p class="sub">যেকোনো শিক্ষার্থীর সারিতে চাপ দিলে তার মার্কশিট খুলবে।</p>
+    <div class="chips" id="tableChips" role="group" aria-label="তালিকার শ্রেণি"></div>
+    <div class="table-tools">
+      <div class="stats-row" id="tableStats"></div>
+      <div class="seg" role="group" aria-label="সাজানো">
+        <button type="button" id="sortRoll" class="active">রোল অনুযায়ী</button>
+        <button type="button" id="sortMerit">মেধাক্রম অনুযায়ী</button>
+      </div>
+    </div>
+    <div class="table-actions">
+      <button class="btn solid small" id="tablePrintBtn" type="button">রেজাল্ট শিট প্রিন্ট</button>
+      <button class="btn small" id="tableDownloadBtn" type="button">রেজাল্ট শিট ডাউনলোড</button>
+      <button class="btn small" id="tableCsvBtn" type="button">CSV ডাউনলোড</button>
+    </div>
+    <div class="table-scroll">
+      <table class="result" id="resultTable"></table>
+    </div>
+    <p class="legend"><span class="fail-mark">লাল নম্বর</span> = ফেল। ৫০ নম্বরের বিষয়ে পাস ১৭, অন্য বিষয়ে পাস ৩৩।</p>
+  </section>
+
+
+  <!-- New year database upload -->
+  <section class="card" id="uploadCard">
+    <h2>নতুন বছরের ডাটাবেস আপলোড</h2>
+    <p class="sub">নতুন বছরের Excel (.xlsx) বা CSV ফাইল আপলোড করলেই সেই বছরের রেজাল্ট শিট ও মার্কশিট তৈরি হয়ে যাবে — মোট, গ্রেড, CGPA/GPA ও মেধাক্রম নিজে নিজে হিসাব হবে।</p>
+    <div class="upload-grid">
+      <label>বছর
+        <input id="upYear" type="text" inputmode="numeric" value="২০২৭" aria-label="নতুন বছর" />
+      </label>
+      <label>শ্রেণি
+        <select id="upClass" aria-label="আপলোডের শ্রেণি">
+          <option value="4">৪র্থ শ্রেণি</option>
+          <option value="5">৫ম শ্রেণি</option>
+          <option value="6">৬ষ্ঠ শ্রেণি</option>
+          <option value="7">৭ম শ্রেণি</option>
+          <option value="8">৮ম শ্রেণি</option>
+          <option value="9" selected>৯ম শ্রেণি</option>
+        </select>
+      </label>
+      <label>Excel / CSV ফাইল
+        <input id="upFile" type="file" accept=".xlsx,.csv,text/csv" aria-label="ডাটাবেস ফাইল বেছে নিন" />
+      </label>
+    </div>
+    <div class="upload-actions">
+      <button class="btn" id="templateBtn" type="button">টেমপ্লেট ডাউনলোড (CSV)</button>
+      <button class="btn solid" id="uploadBtn" type="button">আপলোড করে রেজাল্ট তৈরি করুন</button>
+    </div>
+    <p class="upload-file-name" id="uploadFileName"></p>
+    <div class="upload-status" id="uploadStatus" role="status"></div>
+    <ol class="upload-help">
+      <li>প্রথমে <b>বছর ও শ্রেণি</b> বেছে <b>টেমপ্লেট ডাউনলোড</b> করুন। টেমপ্লেটে কলাম আছে: নাম, রোল, তারপর ওই শ্রেণির বিষয়গুলো।</li>
+      <li>টেমপ্লেটটি Excel-এ খুলে প্রত্যেক শিক্ষার্থীর <b>নাম, রোল ও বিষয়ভিত্তিক প্রাপ্ত নম্বর</b> বসান। মোট, গ্রেড, CGPA/GPA, মেধাক্রম লিখতে হবে না — আপলোডের সময় হিসাব হয়ে যাবে। কলামের নাম (হেডার) বদলাবেন না।</li>
+      <li><b>৬ষ্ঠ, ৭ম ও ৮ম শ্রেণিতে ইংরেজি ২য় পত্রের পূর্ণমান ৫০</b> — ওই ঘরে ৫০-এর মধ্যে প্রাপ্ত নম্বর বসান; ইংরেজির হিসাব দুই পত্র মিলে ১৫০-এর মধ্যে হবে।</li>
+      <li><b>অনুপস্থিত</b> শিক্ষার্থীর সব বিষয়ের ঘর খালি রাখুন। ৯ম শ্রেণিতে সাধারণ বিভাগের শিক্ষার্থীদের <b>জীব ও পদার্থ</b> ঘর খালি রাখুন, বিজ্ঞান বিভাগের নম্বর বসান।</li>
+      <li>ফাইলটি Excel (.xlsx) বা CSV হিসেবে সেভ করে এখানে বেছে <b>আপলোড</b> করুন। একই বছর ও শ্রেণি আবার আপলোড করলে আগের ডাটা বদলে নতুনটা বসবে।</li>
+      <li>আপলোড করা ডাটা <b>এই ডিভাইসের এই ব্রাউজারেই</b> সেভ থাকবে — পেজ আবার খুললেও পাওয়া যাবে, কিন্তু অন্য ফোন বা কম্পিউটারে দেখা যাবে না।</li>
+    </ol>
+    <div id="uploadList"></div>
+  </section>
+
+  <footer id="footerText">geodm1980 — ঘোগাদহ ঈদগাহ ওসমানিয়া দাখিল মাদ্রাসা, বার্ষিক পরীক্ষার ফলাফল-২০২৬</footer>
+</main>
+
+<!-- Individual marksheet -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="শিক্ষার্থীর মার্কশিট">
+  <div class="sheet-actions">
+    <button class="btn" id="closeBtn" type="button">← ফিরে যান</button>
+    <div class="group">
+      <button class="btn solid" id="printBtn" type="button">সরাসরি প্রিন্ট করুন</button>
+      <button class="btn" id="downloadBtn" type="button">মার্কশিট ডাউনলোড</button>
+    </div>
+  </div>
+  <p class="sheet-hint" id="sheetHint">“সরাসরি প্রিন্ট করুন” চাপলেই শুধু মার্কশিটটা ছাপা হবে। “মার্কশিট ডাউনলোড” চাপলে মার্কশিটের ফাইল সেভ হবে — সেই ফাইল খুলেও প্রিন্ট করা যাবে।</p>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+var DATA = {"4":{"headers":["ক্রমিক","নাম","শ্রেণি","রোল","কুরআন","আকাইদ","আরবি","বাংলা","ইংরেজি","সমাজ","গণিত","বিজ্ঞান","মোট","গ্রেড","CGPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোঃ নাইম ইসলাম","শ্রেণি":"৪র্থ","রোল":"7","কুরআন":"35","আকাইদ":"40","আরবি":"35","বাংলা":"35","ইংরেজি":"1","সমাজ":"40","গণিত":"33","বিজ্ঞান":"33","মোট":"252","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"2","নাম":"আঃ কাদের জেলানি","শ্রেণি":"৪র্থ","রোল":"9","কুরআন":"35","আকাইদ":"35","আরবি":"40","বাংলা":"45","ইংরেজি":"17","সমাজ":"45","গণিত":"33","বিজ্ঞান":"33","মোট":"283","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"3","নাম":"নাইম হাসান","শ্রেণি":"৪র্থ","রোল":"10","কুরআন":"33","আকাইদ":"40","আরবি":"20","বাংলা":"50","ইংরেজি":"11","সমাজ":"33","গণিত":"33","বিজ্ঞান":"33","মোট":"253","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"4","নাম":"জাকারিয়া","শ্রেণি":"৪র্থ","রোল":"11","কুরআন":"35","আকাইদ":"35","আরবি":"33","বাংলা":"50","ইংরেজি":"11","সমাজ":"36","গণিত":"33","বিজ্ঞান":"33","মোট":"266","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"5","নাম":"জোনাইদ","শ্রেণি":"৪র্থ","রোল":"14","কুরআন":"40","আকাইদ":"45","আরবি":"33","বাংলা":"55","ইংরেজি":"6","সমাজ":"40","গণিত":"34","বিজ্ঞান":"33","মোট":"286","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"6","নাম":"ফাহিম ইসলাম","শ্রেণি":"৪র্থ","রোল":"17","কুরআন":"33","আকাইদ":"45","আরবি":"35","বাংলা":"60","ইংরেজি":"11","সমাজ":"40","গণিত":"39","বিজ্ঞান":"33","মোট":"296","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"7","নাম":"নাইম মিয়া","শ্রেণি":"৪র্থ","রোল":"18","কুরআন":"45","আকাইদ":"50","আরবি":"33","বাংলা":"50","ইংরেজি":"17","সমাজ":"36","গণিত":"40","বিজ্ঞান":"35","মোট":"306","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"8","নাম":"আব্দুল্লাহ","শ্রেণি":"৪র্থ","রোল":"19","কুরআন":"45","আকাইদ":"40","আরবি":"40","বাংলা":"55","ইংরেজি":"14","সমাজ":"47","গণিত":"33","বিজ্ঞান":"33","মোট":"307","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"1","মন্তব্য":""}]},"5":{"headers":["ক্রমিক","নাম","শ্রেণি","রোল","কুরআন","আকাইদ","আরবি","বাংলা","ইংরেজি","সমাজ","গণিত","বিজ্ঞান","মোট","গ্রেড","CGPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোস্তফা কামাল","শ্রেণি":"৫ম","রোল":"2","কুরআন":"45","আকাইদ":"45","আরবি":"36","বাংলা":"33","ইংরেজি":"35","সমাজ":"63","গণিত":"33","বিজ্ঞান":"41","মোট":"331","গ্রেড":"D","CGPA":"2.38","মেধাক্রম":"18","মন্তব্য":""},{"ক্রমিক":"2","নাম":"আরিফ হোসেন","শ্রেণি":"৫ম","রোল":"3","কুরআন":"35","আকাইদ":"33","আরবি":"12","বাংলা":"13","ইংরেজি":"33","সমাজ":"23","গণিত":"33","বিজ্ঞান":"14","মোট":"196","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"29","মন্তব্য":""},{"ক্রমিক":"3","নাম":"মাসুদ রানা","শ্রেণি":"৫ম","রোল":"4","কুরআন":"20","আকাইদ":"50","আরবি":"15","বাংলা":"18","ইংরেজি":"33","সমাজ":"33","গণিত":"33","বিজ্ঞান":"19","মোট":"221","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"25","মন্তব্য":""},{"ক্রমিক":"4","নাম":"মোরসালিন","শ্রেণি":"৫ম","রোল":"5","কুরআন":"35","আকাইদ":"35","আরবি":"33","বাংলা":"21","ইংরেজি":"34","সমাজ":"33","গণিত":"33","বিজ্ঞান":"33","মোট":"257","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"23","মন্তব্য":""},{"ক্রমিক":"5","নাম":"মিনহাজুল","শ্রেণি":"৫ম","রোল":"6","কুরআন":"33","আকাইদ":"33","আরবি":"20","বাংলা":"11","ইংরেজি":"35","সমাজ":"33","গণিত":"33","বিজ্ঞান":"23","মোট":"221","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"26","মন্তব্য":""},{"ক্রমিক":"6","নাম":"তামান্না","শ্রেণি":"৫ম","রোল":"9","কুরআন":"60","আকাইদ":"60","আরবি":"33","বাংলা":"61","ইংরেজি":"40","সমাজ":"63","গণিত":"52","বিজ্ঞান":"38","মোট":"407","গ্রেড":"C","CGPA":"2.94","মেধাক্রম":"11","মন্তব্য":""},{"ক্রমিক":"7","নাম":"আতিকা","শ্রেণি":"৫ম","রোল":"10","কুরআন":"40","আকাইদ":"33","আরবি":"30","বাংলা":"22","ইংরেজি":"35","সমাজ":"26","গণিত":"33","বিজ্ঞান":"33","মোট":"252","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"24","মন্তব্য":""},{"ক্রমিক":"8","নাম":"বিপাসা","শ্রেণি":"৫ম","রোল":"11","কুরআন":"33","আকাইদ":"25","আরবি":"33","বাংলা":"18","ইংরেজি":"33","সমাজ":"13","গণিত":"33","বিজ্ঞান":"33","মোট":"221","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"27","মন্তব্য":""},{"ক্রমিক":"9","নাম":"মারুফা","শ্রেণি":"৫ম","রোল":"12","কুরআন":"70","আকাইদ":"65","আরবি":"37","বাংলা":"73","ইংরেজি":"50","সমাজ":"51","গণিত":"35","বিজ্ঞান":"43","মোট":"424","গ্রেড":"B","CGPA":"3.00","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"10","নাম":"ইসরাত জাহান","শ্রেণি":"৫ম","রোল":"13","কুরআন":"60","আকাইদ":"50","আরবি":"35","বাংলা":"62","ইংরেজি":"40","সমাজ":"54","গণিত":"33","বিজ্ঞান":"37","মোট":"371","গ্রেড":"C","CGPA":"2.69","মেধাক্রম":"17","মন্তব্য":""},{"ক্রমিক":"11","নাম":"আয়সা সিদ্দিকা","শ্রেণি":"৫ম","রোল":"15","কুরআন":"75","আকাইদ":"70","আরবি":"36","বাংলা":"53","ইংরেজি":"36","সমাজ":"44","গণিত":"33","বিজ্ঞান":"39","মোট":"386","গ্রেড":"C","CGPA":"2.69","মেধাক্রম":"14","মন্তব্য":""},{"ক্রমিক":"12","নাম":"রোকছানা","শ্রেণি":"৫ম","রোল":"21","কুরআন":"80","আকাইদ":"75","আরবি":"50","বাংলা":"57","ইংরেজি":"37","সমাজ":"45","গণিত":"33","বিজ্ঞান":"56","মোট":"433","গ্রেড":"B","CGPA":"3.06","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"13","নাম":"আঃ কাদের","শ্রেণি":"৫ম","রোল":"23","কুরআন":"75","আকাইদ":"60","আরবি":"49","বাংলা":"55","ইংরেজি":"42","সমাজ":"45","গণিত":"33","বিজ্ঞান":"54","মোট":"413","গ্রেড":"C","CGPA":"2.88","মেধাক্রম":"10","মন্তব্য":""},{"ক্রমিক":"14","নাম":"মাহফুজা","শ্রেণি":"৫ম","রোল":"25","কুরআন":"50","আকাইদ":"50","আরবি":"33","বাংলা":"45","ইংরেজি":"38","সমাজ":"40","গণিত":"33","বিজ্ঞান":"36","মোট":"325","গ্রেড":"D","CGPA":"2.38","মেধাক্রম":"19","মন্তব্য":""},{"ক্রমিক":"15","নাম":"নাইমাতুন","শ্রেণি":"৫ম","রোল":"28","কুরআন":"40","আকাইদ":"33","আরবি":"30","বাংলা":"33","ইংরেজি":"35","সমাজ":"33","গণিত":"33","বিজ্ঞান":"33","মোট":"270","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"22","মন্তব্য":""},{"ক্রমিক":"16","নাম":"রেশমা","শ্রেণি":"৫ম","রোল":"30","কুরআন":"55","আকাইদ":"40","আরবি":"29","বাংলা":"34","ইংরেজি":"36","সমাজ":"50","গণিত":"33","বিজ্ঞান":"33","মোট":"310","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"20","মন্তব্য":""},{"ক্রমিক":"17","নাম":"নাহিদ হাসান","শ্রেণি":"৫ম","রোল":"31","কুরআন":"25","আকাইদ":"33","আরবি":"7","বাংলা":"24","ইংরেজি":"33","সমাজ":"33","গণিত":"33","বিজ্ঞান":"10","মোট":"198","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"28","মন্তব্য":""},{"ক্রমিক":"18","নাম":"আবু সিয়াম","শ্রেণি":"৫ম","রোল":"32","কুরআন":"70","আকাইদ":"55","আরবি":"33","বাংলা":"63","ইংরেজি":"40","সমাজ":"48","গণিত":"33","বিজ্ঞান":"35","মোট":"377","গ্রেড":"C","CGPA":"2.69","মেধাক্রম":"15","মন্তব্য":""},{"ক্রমিক":"19","নাম":"হাবিবুর রহমান","শ্রেণি":"৫ম","রোল":"33","কুরআন":"40","আকাইদ":"50","আরবি":"30","বাংলা":"33","ইংরেজি":"35","সমাজ":"42","গণিত":"33","বিজ্ঞান":"33","মোট":"296","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"21","মন্তব্য":""},{"ক্রমিক":"20","নাম":"ইসরাত জাহান","শ্রেণি":"৫ম","রোল":"34","কুরআন":"60","আকাইদ":"60","আরবি":"34","বাংলা":"65","ইংরেজি":"38","সমাজ":"56","গণিত":"39","বিজ্ঞান":"39","মোট":"391","গ্রেড":"C","CGPA":"2.69","মেধাক্রম":"13","মন্তব্য":""},{"ক্রমিক":"21","নাম":"মিম আক্তার","শ্রেণি":"৫ম","রোল":"35","কুরআন":"65","আকাইদ":"65","আরবি":"38","বাংলা":"72","ইংরেজি":"50","সমাজ":"71","গণিত":"45","বিজ্ঞান":"39","মোট":"445","গ্রেড":"B","CGPA":"3.06","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"22","নাম":"আরিফা","শ্রেণি":"৫ম","রোল":"36","কুরআন":"65","আকাইদ":"60","আরবি":"35","বাংলা":"69","ইংরেজি":"42","সমাজ":"69","গণিত":"50","বিজ্ঞান":"43","মোট":"433","গ্রেড":"B","CGPA":"3.00","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"23","নাম":"সোরাইয়া","শ্রেণি":"৫ম","রোল":"37","কুরআন":"60","আকাইদ":"65","আরবি":"45","বাংলা":"66","ইংরেজি":"48","সমাজ":"80","গণিত":"42","বিজ্ঞান":"41","মোট":"447","গ্রেড":"B","CGPA":"3.19","মেধাক্রম":"1","মন্তব্য":""},{"ক্রমিক":"24","নাম":"মোবাশ্বির","শ্রেণি":"৫ম","রোল":"38","কুরআন":"60","আকাইদ":"60","আরবি":"34","বাংলা":"67","ইংরেজি":"51","সমাজ":"61","গণিত":"42","বিজ্ঞান":"52","মোট":"427","গ্রেড":"B","CGPA":"3.06","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"25","নাম":"সুমাইয়া","শ্রেণি":"৫ম","রোল":"39","কুরআন":"55","আকাইদ":"65","আরবি":"40","বাংলা":"65","ইংরেজি":"45","সমাজ":"70","গণিত":"37","বিজ্ঞান":"38","মোট":"415","গ্রেড":"C","CGPA":"2.88","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"26","নাম":"সুমাইয়া আক্তার","শ্রেণি":"৫ম","রোল":"40","কুরআন":"60","আকাইদ":"60","আরবি":"35","বাংলা":"64","ইংরেজি":"38","সমাজ":"70","গণিত":"45","বিজ্ঞান":"44","মোট":"416","গ্রেড":"C","CGPA":"2.94","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"27","নাম":"নাইম ইসলাম","শ্রেণি":"৫ম","রোল":"41","কুরআন":"75","আকাইদ":"60","আরবি":"33","বাংলা":"60","ইংরেজি":"53","সমাজ":"63","গণিত":"33","বিজ্ঞান":"37","মোট":"414","গ্রেড":"C","CGPA":"2.94","মেধাক্রম":"9","মন্তব্য":""},{"ক্রমিক":"28","নাম":"খালিদ হাসান","শ্রেণি":"৫ম","রোল":"42","কুরআন":"70","আকাইদ":"55","আরবি":"33","বাংলা":"64","ইংরেজি":"55","সমাজ":"49","গণিত":"33","বিজ্ঞান":"34","মোট":"393","গ্রেড":"C","CGPA":"2.75","মেধাক্রম":"12","মন্তব্য":""},{"ক্রমিক":"29","নাম":"রবিউল ইসলাম","শ্রেণি":"৫ম","রোল":"43","কুরআন":"70","আকাইদ":"60","আরবি":"33","বাংলা":"55","ইংরেজি":"45","সমাজ":"48","গণিত":"33","বিজ্ঞান":"33","মোট":"377","গ্রেড":"C","CGPA":"2.69","মেধাক্রম":"16","মন্তব্য":""}]},"6":{"headers":["ক্রমিক","নাম","শ্রেণি","রোল","কুরআন","আকাইদ","আরবি ১ম","আরবি ২য়","বাংলা ১ম","বাংলা ২য়","ইংরেজি ১ম","ইংরেজি ২য় (৫০)","গণিত","সাধারণ বিজ্ঞান","বাঃ বিশ্ব","কৃষি (ধারাবাহিক, ৫০)","তথ্য","শাঃ শিক্ষা (ধারাবাহিক)","মোট","গ্রেড","CGPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোঃ মোস্তাফিজুর রহমান","শ্রেণি":"৬ষ্ঠ","রোল":"1","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"35","আরবি ২য়":"15","বাংলা ১ম":"40","বাংলা ২য়":"22","ইংরেজি ১ম":"16","ইংরেজি ২য় (৫০)":"10","গণিত":"45","সাধারণ বিজ্ঞান":"23","বাঃ বিশ্ব":"23","কৃষি (ধারাবাহিক, ৫০)":"34","তথ্য":"36","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"406","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"38","মন্তব্য":""},{"ক্রমিক":"2","নাম":"নাজমুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"2","কুরআন":"66","আকাইদ":"51","আরবি ১ম":"42","আরবি ২য়":"60","বাংলা ১ম":"70","বাংলা ২য়":"34","ইংরেজি ১ম":"42","ইংরেজি ২য় (৫০)":"22","গণিত":"52","সাধারণ বিজ্ঞান":"71","বাঃ বিশ্ব":"75","কৃষি (ধারাবাহিক, ৫০)":"25","তথ্য":"33","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"687","গ্রেড":"B","CGPA":"3.28","মেধাক্রম":"1","মন্তব্য":""},{"ক্রমিক":"3","নাম":"তাবাস্সুম আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"3","কুরআন":"54","আকাইদ":"42","আরবি ১ম":"42","আরবি ২য়":"48","বাংলা ১ম":"59","বাংলা ২য়":"33","ইংরেজি ১ম":"41","ইংরেজি ২য় (৫০)":"34","গণিত":"44","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"35","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"35","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"574","গ্রেড":"C","CGPA":"2.67","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"4","নাম":"রাজু আহমেদ","শ্রেণি":"৬ষ্ঠ","রোল":"4","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"5","নাম":"ইব্রাহিম আলী","শ্রেণি":"৬ষ্ঠ","রোল":"5","কুরআন":"33","আকাইদ":"48","আরবি ১ম":"25","আরবি ২য়":"38","বাংলা ১ম":"48","বাংলা ২য়":"22","ইংরেজি ১ম":"26","ইংরেজি ২য় (৫০)":"21","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক, ৫০)":"27","তথ্য":"34","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"466","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"25","মন্তব্য":""},{"ক্রমিক":"6","নাম":"বেল্লাল হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"6","কুরআন":"40","আকাইদ":"33","আরবি ১ম":"34","আরবি ২য়":"42","বাংলা ১ম":"52","বাংলা ২য়":"18","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"24","গণিত":"34","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"26","তথ্য":"33","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"477","গ্রেড":"D","CGPA":"2.22","মেধাক্রম":"13","মন্তব্য":""},{"ক্রমিক":"7","নাম":"আয়শা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"7","কুরআন":"15","আকাইদ":"33","আরবি ১ম":"35","আরবি ২য়":"42","বাংলা ১ম":"40","বাংলা ২য়":"22","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"18","গণিত":"37","সাধারণ বিজ্ঞান":"36","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"22","তথ্য":"30","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"438","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"31","মন্তব্য":""},{"ক্রমিক":"8","নাম":"তাহমিনা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"8","কুরআন":"14","আকাইদ":"33","আরবি ১ম":"35","আরবি ২য়":"5","বাংলা ১ম":"50","বাংলা ২য়":"20","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"35","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"13","কৃষি (ধারাবাহিক, ৫০)":"25","তথ্য":"28","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"382","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"43","মন্তব্য":""},{"ক্রমিক":"9","নাম":"মাহমুদুল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"9","কুরআন":"45","আকাইদ":"33","আরবি ১ম":"40","আরবি ২য়":"38","বাংলা ১ম":"44","বাংলা ২য়":"22","ইংরেজি ১ম":"40","ইংরেজি ২য় (৫০)":"19","গণিত":"38","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"37","কৃষি (ধারাবাহিক, ৫০)":"22","তথ্য":"26","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"479","গ্রেড":"D","CGPA":"2.17","মেধাক্রম":"12","মন্তব্য":""},{"ক্রমিক":"10","নাম":"মনিরা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"10","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"11","নাম":"সীমা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"11","কুরআন":"48","আকাইদ":"37","আরবি ১ম":"38","আরবি ২য়":"60","বাংলা ১ম":"55","বাংলা ২য়":"33","ইংরেজি ১ম":"40","ইংরেজি ২য় (৫০)":"5","গণিত":"40","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"43","কৃষি (ধারাবাহিক, ৫০)":"26","তথ্য":"35","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"535","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"16","মন্তব্য":""},{"ক্রমিক":"12","নাম":"মরিয়ম খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"12","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"13","নাম":"সিরাজাম মনিরা","শ্রেণি":"৬ষ্ঠ","রোল":"13","কুরআন":"62","আকাইদ":"65","আরবি ১ম":"50","আরবি ২য়":"50","বাংলা ১ম":"67","বাংলা ২য়":"35","ইংরেজি ১ম":"46","ইংরেজি ২য় (৫০)":"17","গণিত":"55","সাধারণ বিজ্ঞান":"40","বাঃ বিশ্ব":"50","কৃষি (ধারাবাহিক, ৫০)":"39","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"656","গ্রেড":"B","CGPA":"3.11","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"14","নাম":"সোমাইয়া আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"14","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"15","নাম":"আদিবা সুলতানা","শ্রেণি":"৬ষ্ঠ","রোল":"15","কুরআন":"26","আকাইদ":"33","আরবি ১ম":"12","আরবি ২য়":"33","বাংলা ১ম":"57","বাংলা ২য়":"23","ইংরেজি ১ম":"9","ইংরেজি ২য় (৫০)":"10","গণিত":"33","সাধারণ বিজ্ঞান":"17","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক, ৫০)":"25","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"356","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"46","মন্তব্য":""},{"ক্রমিক":"16","নাম":"হাবিবুল্লাহ","শ্রেণি":"৬ষ্ঠ","রোল":"16","কুরআন":"46","আকাইদ":"42","আরবি ১ম":"34","আরবি ২য়":"58","বাংলা ১ম":"55","বাংলা ২য়":"33","ইংরেজি ১ম":"43","ইংরেজি ২য় (৫০)":"29","গণিত":"33","সাধারণ বিজ্ঞান":"54","বাঃ বিশ্ব":"45","কৃষি (ধারাবাহিক, ৫০)":"27","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"567","গ্রেড":"C","CGPA":"2.56","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"17","নাম":"রাকিবুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"17","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"18","নাম":"মোঃ মোস্তাফিজুর রহমান","শ্রেণি":"৬ষ্ঠ","রোল":"18","কুরআন":"35","আকাইদ":"50","আরবি ১ম":"33","আরবি ২য়":"37","বাংলা ১ম":"55","বাংলা ২য়":"25","ইংরেজি ১ম":"15","ইংরেজি ২য় (৫০)":"24","গণিত":"37","সাধারণ বিজ্ঞান":"39","বাঃ বিশ্ব":"56","কৃষি (ধারাবাহিক, ৫০)":"24","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"495","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"19","মন্তব্য":""},{"ক্রমিক":"19","নাম":"মোতালেব মিয়া","শ্রেণি":"৬ষ্ঠ","রোল":"19","কুরআন":"35","আকাইদ":"47","আরবি ১ম":"35","আরবি ২য়":"37","বাংলা ১ম":"52","বাংলা ২য়":"23","ইংরেজি ১ম":"6","ইংরেজি ২য় (৫০)":"13","গণিত":"36","সাধারণ বিজ্ঞান":"36","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"23","তথ্য":"24","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"442","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"30","মন্তব্য":""},{"ক্রমিক":"20","নাম":"আজিজুল হক","শ্রেণি":"৬ষ্ঠ","রোল":"20","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"21","নাম":"রুমানা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"21","কুরআন":"22","আকাইদ":"34","আরবি ১ম":"18","আরবি ২য়":"33","বাংলা ১ম":"46","বাংলা ২য়":"22","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"26","কৃষি (ধারাবাহিক, ৫০)":"26","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"394","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"41","মন্তব্য":""},{"ক্রমিক":"22","নাম":"লিলি খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"22","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"23","নাম":"হাবিবুল্লাহ","শ্রেণি":"৬ষ্ঠ","রোল":"23","কুরআন":"51","আকাইদ":"37","আরবি ১ম":"35","আরবি ২য়":"45","বাংলা ১ম":"57","বাংলা ২য়":"33","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"30","গণিত":"45","সাধারণ বিজ্ঞান":"46","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"35","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"544","গ্রেড":"D","CGPA":"2.44","মেধাক্রম":"9","মন্তব্য":""},{"ক্রমিক":"24","নাম":"মোনাফ হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"24","কুরআন":"15","আকাইদ":"33","আরবি ১ম":"12","আরবি ২য়":"10","বাংলা ১ম":"42","বাংলা ২য়":"20","ইংরেজি ১ম":"4","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক, ৫০)":"29","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"308","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"56","মন্তব্য":""},{"ক্রমিক":"25","নাম":"মোরশেদা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"25","কুরআন":"21","আকাইদ":"33","আরবি ১ম":"20","আরবি ২য়":"33","বাংলা ১ম":"42","বাংলা ২য়":"20","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"2","গণিত":"34","সাধারণ বিজ্ঞান":"13","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক, ৫০)":"26","তথ্য":"18","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"356","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"47","মন্তব্য":""},{"ক্রমিক":"26","নাম":"আরমান","শ্রেণি":"৬ষ্ঠ","রোল":"26","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"27","নাম":"আয়শা সিদ্দিকা","শ্রেণি":"৬ষ্ঠ","রোল":"27","কুরআন":"53","আকাইদ":"40","আরবি ১ম":"50","আরবি ২য়":"62","বাংলা ১ম":"55","বাংলা ২য়":"34","ইংরেজি ১ম":"71","ইংরেজি ২য় (৫০)":"41","গণিত":"50","সাধারণ বিজ্ঞান":"39","বাঃ বিশ্ব":"44","কৃষি (ধারাবাহিক, ৫০)":"36","তথ্য":"35","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"653","গ্রেড":"C","CGPA":"2.94","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"28","নাম":"হামিদুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"28","কুরআন":"24","আকাইদ":"33","আরবি ১ম":"20","আরবি ২য়":"33","বাংলা ১ম":"46","বাংলা ২য়":"20","ইংরেজি ১ম":"20","ইংরেজি ২য় (৫০)":"19","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"24","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"402","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"39","মন্তব্য":""},{"ক্রমিক":"29","নাম":"মাসুদ রানা","শ্রেণি":"৬ষ্ঠ","রোল":"29","কুরআন":"33","আকাইদ":"35","আরবি ১ম":"20","আরবি ২য়":"33","বাংলা ১ম":"48","বাংলা ২য়":"20","ইংরেজি ১ম":"17","ইংরেজি ২য় (৫০)":"17","গণিত":"34","সাধারণ বিজ্ঞান":"27","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"35","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"416","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"36","মন্তব্য":""},{"ক্রমিক":"30","নাম":"শামিম মিয়া","শ্রেণি":"৬ষ্ঠ","রোল":"30","কুরআন":"50","আকাইদ":"35","আরবি ১ম":"33","আরবি ২য়":"47","বাংলা ১ম":"49","বাংলা ২য়":"34","ইংরেজি ১ম":"22","ইংরেজি ২য় (৫০)":"20","গণিত":"36","সাধারণ বিজ্ঞান":"26","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"21","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"479","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"22","মন্তব্য":""},{"ক্রমিক":"31","নাম":"আরিফা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"31","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"32","নাম":"রিফাত হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"32","কুরআন":"61","আকাইদ":"38","আরবি ১ম":"25","আরবি ২য়":"40","বাংলা ১ম":"48","বাংলা ২য়":"29","ইংরেজি ১ম":"39","ইংরেজি ২য় (৫০)":"23","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"24","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"491","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"20","মন্তব্য":""},{"ক্রমিক":"33","নাম":"রিফাত ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"33","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"25","আরবি ২য়":"40","বাংলা ১ম":"47","বাংলা ২য়":"18","ইংরেজি ১ম":"17","ইংরেজি ২য় (৫০)":"20","গণিত":"45","সাধারণ বিজ্ঞান":"35","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"22","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"435","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"32","মন্তব্য":""},{"ক্রমিক":"34","নাম":"শাহাজাদী","শ্রেণি":"৬ষ্ঠ","রোল":"34","কুরআন":"33","আকাইদ":"36","আরবি ১ম":"33","আরবি ২য়":"45","বাংলা ১ম":"31","বাংলা ২য়":"19","ইংরেজি ১ম":"49","ইংরেজি ২য় (৫০)":"17","গণিত":"33","সাধারণ বিজ্ঞান":"25","বাঃ বিশ্ব":"35","কৃষি (ধারাবাহিক, ৫০)":"21","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"444","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"28","মন্তব্য":""},{"ক্রমিক":"35","নাম":"ফেরদৌসি আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"35","কুরআন":"33","আকাইদ":"36","আরবি ১ম":"33","আরবি ২য়":"40","বাংলা ১ম":"50","বাংলা ২য়":"33","ইংরেজি ১ম":"42","ইংরেজি ২য় (৫০)":"8","গণিত":"36","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক, ৫০)":"35","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"468","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"24","মন্তব্য":""},{"ক্রমিক":"36","নাম":"রাকিবুল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"36","কুরআন":"42","আকাইদ":"37","আরবি ১ম":"33","আরবি ২য়":"40","বাংলা ১ম":"50","বাংলা ২য়":"24","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"20","গণিত":"38","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"26","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"482","গ্রেড":"D","CGPA":"2.17","মেধাক্রম":"11","মন্তব্য":""},{"ক্রমিক":"37","নাম":"মাফিয়া আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"37","কুরআন":"39","আকাইদ":"33","আরবি ১ম":"15","আরবি ২য়":"25","বাংলা ১ম":"45","বাংলা ২য়":"20","ইংরেজি ১ম":"22","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"35","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"397","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"40","মন্তব্য":""},{"ক্রমিক":"38","নাম":"রহিম বাদশা","শ্রেণি":"৬ষ্ঠ","রোল":"38","কুরআন":"39","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"35","বাংলা ১ম":"45","বাংলা ২য়":"21","ইংরেজি ১ম":"43","ইংরেজি ২য় (৫০)":"20","গণিত":"39","সাধারণ বিজ্ঞান":"45","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক, ৫০)":"36","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"475","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"23","মন্তব্য":""},{"ক্রমিক":"39","নাম":"আরাফাত ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"39","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"40","নাম":"নিলুফা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"40","কুরআন":"12","আকাইদ":"35","আরবি ১ম":"20","আরবি ২য়":"10","বাংলা ১ম":"44","বাংলা ২য়":"20","ইংরেজি ১ম":"20","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"25","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক, ৫০)":"26","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"335","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"51","মন্তব্য":""},{"ক্রমিক":"41","নাম":"রহিমা খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"41","কুরআন":"28","আকাইদ":"45","আরবি ১ম":"26","আরবি ২য়":"25","বাংলা ১ম":"45","বাংলা ২য়":"20","ইংরেজি ১ম":"2","ইংরেজি ২য় (৫০)":"2","গণিত":"34","সাধারণ বিজ্ঞান":"24","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"375","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"45","মন্তব্য":""},{"ক্রমিক":"42","নাম":"আশা মনি","শ্রেণি":"৬ষ্ঠ","রোল":"42","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"43","নাম":"খলিলুর রহমান","শ্রেণি":"৬ষ্ঠ","রোল":"43","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"44","নাম":"আশরাফুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"44","কুরআন":"16","আকাইদ":"45","আরবি ১ম":"5","আরবি ২য়":"33","বাংলা ১ম":"45","বাংলা ২য়":"19","ইংরেজি ১ম":"21","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক, ৫০)":"22","তথ্য":"21","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"341","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"50","মন্তব্য":""},{"ক্রমিক":"45","নাম":"জিহাদ হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"45","কুরআন":"34","আকাইদ":"41","আরবি ১ম":"33","আরবি ২য়":"48","বাংলা ১ম":"51","বাংলা ২য়":"27","ইংরেজি ১ম":"14","ইংরেজি ২য় (৫০)":"17","গণিত":"35","সাধারণ বিজ্ঞান":"23","বাঃ বিশ্ব":"26","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"24","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"446","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"27","মন্তব্য":""},{"ক্রমিক":"46","নাম":"সোহাগ আহমেদ","শ্রেণি":"৬ষ্ঠ","রোল":"46","কুরআন":"17","আকাইদ":"33","আরবি ১ম":"5","আরবি ২য়":"33","বাংলা ১ম":"46","বাংলা ২য়":"20","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"24","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক, ৫০)":"24","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"317","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"54","মন্তব্য":""},{"ক্রমিক":"47","নাম":"উম্মেকুলসুম","শ্রেণি":"৬ষ্ঠ","রোল":"47","কুরআন":"17","আকাইদ":"33","আরবি ১ম":"12","আরবি ২য়":"20","বাংলা ১ম":"45","বাংলা ২য়":"27","ইংরেজি ১ম":"22","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"14","বাঃ বিশ্ব":"18","কৃষি (ধারাবাহিক, ৫০)":"23","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"326","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"52","মন্তব্য":""},{"ক্রমিক":"48","নাম":"জীম আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"48","কুরআন":"19","আকাইদ":"33","আরবি ১ম":"10","আরবি ২য়":"5","বাংলা ১ম":"42","বাংলা ২য়":"27","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"7","গণিত":"33","সাধারণ বিজ্ঞান":"15","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক, ৫০)":"17","তথ্য":"17","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"319","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"53","মন্তব্য":""},{"ক্রমিক":"49","নাম":"ইসমাইল হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"49","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"50","নাম":"ফয়সাল হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"50","কুরআন":"42","আকাইদ":"52","আরবি ১ম":"45","আরবি ২য়":"50","বাংলা ১ম":"60","বাংলা ২য়":"28","ইংরেজি ১ম":"39","ইংরেজি ২য় (৫০)":"27","গণিত":"48","সাধারণ বিজ্ঞান":"51","বাঃ বিশ্ব":"45","কৃষি (ধারাবাহিক, ৫০)":"32","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"587","গ্রেড":"C","CGPA":"2.67","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"51","নাম":"আইরিন আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"51","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"52","নাম":"সামিউল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"52","কুরআন":"53","আকাইদ":"52","আরবি ১ম":"50","আরবি ২য়":"53","বাংলা ১ম":"49","বাংলা ২য়":"28","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"23","গণিত":"33","সাধারণ বিজ্ঞান":"28","বাঃ বিশ্ব":"52","কৃষি (ধারাবাহিক, ৫০)":"35","তথ্য":"35","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"570","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"15","মন্তব্য":""},{"ক্রমিক":"53","নাম":"আই ভি আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"53","কুরআন":"34","আকাইদ":"33","আরবি ১ম":"10","আরবি ২য়":"34","বাংলা ১ম":"50","বাংলা ২য়":"33","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"2","গণিত":"34","সাধারণ বিজ্ঞান":"23","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক, ৫০)":"17","তথ্য":"24","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"389","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"42","মন্তব্য":""},{"ক্রমিক":"54","নাম":"আতিকা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"54","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"55","নাম":"নাজমুল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"55","কুরআন":"43","আকাইদ":"35","আরবি ১ম":"34","আরবি ২য়":"58","বাংলা ১ম":"52","বাংলা ২য়":"33","ইংরেজি ১ম":"45","ইংরেজি ২য় (৫০)":"26","গণিত":"36","সাধারণ বিজ্ঞান":"34","বাঃ বিশ্ব":"35","কৃষি (ধারাবাহিক, ৫০)":"36","তথ্য":"26","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"535","গ্রেড":"D","CGPA":"2.33","মেধাক্রম":"10","মন্তব্য":""},{"ক্রমিক":"56","নাম":"মিতু আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"56","কুরআন":"24","আকাইদ":"34","আরবি ১ম":"22","আরবি ২য়":"33","বাংলা ১ম":"43","বাংলা ২য়":"20","ইংরেজি ১ম":"47","ইংরেজি ২য় (৫০)":"17","গণিত":"33","সাধারণ বিজ্ঞান":"17","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক, ৫০)":"34","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"425","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"34","মন্তব্য":""},{"ক্রমিক":"57","নাম":"ইসরাত জাহান","শ্রেণি":"৬ষ্ঠ","রোল":"57","কুরআন":"50","আকাইদ":"45","আরবি ১ম":"40","আরবি ২য়":"70","বাংলা ১ম":"57","বাংলা ২য়":"23","ইংরেজি ১ম":"73","ইংরেজি ২য় (৫০)":"38","গণিত":"39","সাধারণ বিজ্ঞান":"35","বাঃ বিশ্ব":"50","কৃষি (ধারাবাহিক, ৫০)":"22","তথ্য":"36","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"621","গ্রেড":"C","CGPA":"2.89","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"58","নাম":"আতিক হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"58","কুরআন":"53","আকাইদ":"45","আরবি ১ম":"37","আরবি ২য়":"50","বাংলা ১ম":"47","বাংলা ২য়":"33","ইংরেজি ১ম":"58","ইংরেজি ২য় (৫০)":"21","গণিত":"42","সাধারণ বিজ্ঞান":"21","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"28","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"535","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"17","মন্তব্য":""},{"ক্রমিক":"59","নাম":"রাসেল মিয়া","শ্রেণি":"৬ষ্ঠ","রোল":"59","কুরআন":"18","আকাইদ":"35","আরবি ১ম":"33","আরবি ২য়":"34","বাংলা ১ম":"47","বাংলা ২য়":"20","ইংরেজি ১ম":"20","ইংরেজি ২য় (৫০)":"17","গণিত":"36","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"24","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"407","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"37","মন্তব্য":""},{"ক্রমিক":"60","নাম":"মোহতামিম বিল্লাহ","শ্রেণি":"৬ষ্ঠ","রোল":"60","কুরআন":"59","আকাইদ":"42","আরবি ১ম":"35","আরবি ২য়":"55","বাংলা ১ম":"62","বাংলা ২য়":"33","ইংরেজি ১ম":"19","ইংরেজি ২য় (৫০)":"2","গণিত":"36","সাধারণ বিজ্ঞান":"62","বাঃ বিশ্ব":"62","কৃষি (ধারাবাহিক, ৫০)":"36","তথ্য":"26","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"572","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"14","মন্তব্য":""},{"ক্রমিক":"61","নাম":"শামসুন নাহার","শ্রেণি":"৬ষ্ঠ","রোল":"61","কুরআন":"40","আকাইদ":"65","আরবি ১ম":"25","আরবি ২য়":"35","বাংলা ১ম":"42","বাংলা ২য়":"25","ইংরেজি ১ম":"10","ইংরেজি ২য় (৫০)":"2","গণিত":"37","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"32","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"444","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"29","মন্তব্য":""},{"ক্রমিক":"62","নাম":"শাহজাহান আলী","শ্রেণি":"৬ষ্ঠ","রোল":"62","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"63","নাম":"সুমন মিয়া","শ্রেণি":"৬ষ্ঠ","রোল":"63","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"64","নাম":"মামুন মিয়া","শ্রেণি":"৬ষ্ঠ","রোল":"64","কুরআন":"23","আকাইদ":"33","আরবি ১ম":"15","আরবি ২য়":"10","বাংলা ১ম":"53","বাংলা ২য়":"18","ইংরেজি ১ম":"43","ইংরেজি ২য় (৫০)":"34","গণিত":"33","সাধারণ বিজ্ঞান":"26","বাঃ বিশ্ব":"12","কৃষি (ধারাবাহিক, ৫০)":"19","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"379","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"44","মন্তব্য":""},{"ক্রমিক":"65","নাম":"শামসুন্নাহার","শ্রেণি":"৬ষ্ঠ","রোল":"65","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"66","নাম":"মারুফা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"66","কুরআন":"37","আকাইদ":"34","আরবি ১ম":"36","আরবি ২য়":"38","বাংলা ১ম":"55","বাংলা ২য়":"33","ইংরেজি ১ম":"46","ইংরেজি ২য় (৫০)":"2","গণিত":"35","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"34","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"465","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"26","মন্তব্য":""},{"ক্রমিক":"67","নাম":"সুরাইয়া আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"67","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"68","নাম":"সীমা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"68","কুরআন":"11","আকাইদ":"33","আরবি ১ম":"28","আরবি ২য়":"20","বাংলা ১ম":"40","বাংলা ২য়":"22","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"2","গণিত":"33","সাধারণ বিজ্ঞান":"29","বাঃ বিশ্ব":"24","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"342","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"49","মন্তব্য":""},{"ক্রমিক":"69","নাম":"ইতি মনি","শ্রেণি":"৬ষ্ঠ","রোল":"69","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"70","নাম":"ইলা মনি","শ্রেণি":"৬ষ্ঠ","রোল":"70","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"71","নাম":"সুরাইয়া আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"71","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"72","নাম":"জান্নাতুন ফেরদৌসি","শ্রেণি":"৬ষ্ঠ","রোল":"72","কুরআন":"61","আকাইদ":"42","আরবি ১ম":"36","আরবি ২য়":"45","বাংলা ১ম":"65","বাংলা ২য়":"33","ইংরেজি ১ম":"58","ইংরেজি ২য় (৫০)":"22","গণিত":"39","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"40","কৃষি (ধারাবাহিক, ৫০)":"39","তথ্য":"22","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"578","গ্রেড":"C","CGPA":"2.56","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"73","নাম":"ইমরান","শ্রেণি":"৬ষ্ঠ","রোল":"73","কুরআন":"13","আকাইদ":"36","আরবি ১ম":"33","আরবি ২য়":"45","বাংলা ১ম":"35","বাংলা ২য়":"33","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"28","গণিত":"33","সাধারণ বিজ্ঞান":"20","বাঃ বিশ্ব":"26","কৃষি (ধারাবাহিক, ৫০)":"25","তথ্য":"28","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"433","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"33","মন্তব্য":""},{"ক্রমিক":"74","নাম":"খাইরুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"74","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"75","নাম":"হারুন অর রশিদ","শ্রেণি":"৬ষ্ঠ","রোল":"75","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"76","নাম":"রাশেদ ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"76","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"77","নাম":"রাকিব হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"77","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"78","নাম":"আতিকুল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"78","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"79","নাম":"বিলকিস খাতুন","শ্রেণি":"৬ষ্ঠ","রোল":"79","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"80","নাম":"আখি আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"80","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"81","নাম":"সোমাইয়া আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"81","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"82","নাম":"মাইমুনা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"82","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"42","আরবি ২য়":"33","বাংলা ১ম":"53","বাংলা ২য়":"33","ইংরেজি ১ম":"51","ইংরেজি ২য় (৫০)":"23","গণিত":"36","সাধারণ বিজ্ঞান":"21","বাঃ বিশ্ব":"42","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"34","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"507","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"18","মন্তব্য":""},{"ক্রমিক":"83","নাম":"রাহিমুল ইসলাম","শ্রেণি":"৬ষ্ঠ","রোল":"83","কুরআন":"60","আকাইদ":"37","আরবি ১ম":"15","আরবি ২য়":"33","বাংলা ১ম":"55","বাংলা ২য়":"33","ইংরেজি ১ম":"4","ইংরেজি ২য় (৫০)":"11","গণিত":"33","সাধারণ বিজ্ঞান":"16","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক, ৫০)":"37","তথ্য":"25","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"420","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"35","মন্তব্য":""},{"ক্রমিক":"84","নাম":"নুর হোসেন","শ্রেণি":"৬ষ্ঠ","রোল":"84","কুরআন":"56","আকাইদ":"48","আরবি ১ম":"10","আরবি ২য়":"55","বাংলা ১ম":"52","বাংলা ২য়":"36","ইংরেজি ১ম":"48","ইংরেজি ২য় (৫০)":"17","গণিত":"33","সাধারণ বিজ্ঞান":"16","বাঃ বিশ্ব":"38","কৃষি (ধারাবাহিক, ৫০)":"19","তথ্য":"19","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"489","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"21","মন্তব্য":""},{"ক্রমিক":"85","নাম":"মাইদুল হাসান","শ্রেণি":"৬ষ্ঠ","রোল":"85","কুরআন":"22","আকাইদ":"33","আরবি ১ম":"20","আরবি ২য়":"20","বাংলা ১ম":"57","বাংলা ২য়":"33","ইংরেজি ১ম":"8","ইংরেজি ২য় (৫০)":"13","গণিত":"33","সাধারণ বিজ্ঞান":"7","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক, ৫০)":"31","তথ্য":"21","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"354","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"48","মন্তব্য":""},{"ক্রমিক":"86","নাম":"মাহমুদা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"86","কুরআন":"14","আকাইদ":"33","আরবি ১ম":"10","আরবি ২য়":"15","বাংলা ১ম":"43","বাংলা ২য়":"28","ইংরেজি ১ম":"4","ইংরেজি ২য় (৫০)":"2","গণিত":"34","সাধারণ বিজ্ঞান":"7","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক, ৫০)":"25","তথ্য":"23","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"312","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"55","মন্তব্য":""},{"ক্রমিক":"87","নাম":"হাবিবা আক্তার","শ্রেণি":"৬ষ্ঠ","রোল":"87","কুরআন":"18","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক, ৫০)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"}]},"7":{"headers":["ক্রমিক","নাম","শ্রেণি","রোল","কুরআন","আকাইদ","আরবি ১ম","আরবি ২য়","বাংলা ১ম","বাংলা ২য়","ইংরেজি ১ম","ইংরেজি ২য় (৫০)","গণিত","সাধারণ বিজ্ঞান","বাঃ বিশ্ব","কৃষি (ধারাবাহিক)","তথ্য","শাঃ শিক্ষা (ধারাবাহিক)","মোট","গ্রেড","CGPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোঃ রাকিবুল ইসলাম","শ্রেণি":"৭ম","রোল":"1","কুরআন":"72","আকাইদ":"83","আরবি ১ম":"58","আরবি ২য়":"55","বাংলা ১ম":"70","বাংলা ২য়":"38","ইংরেজি ১ম":"60","ইংরেজি ২য় (৫০)":"33","গণিত":"79","সাধারণ বিজ্ঞান":"80","বাঃ বিশ্ব":"60","কৃষি (ধারাবাহিক)":"68","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"843","গ্রেড":"A","CGPA":"4.00","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"2","নাম":"মোঃ আবু সাঈদ","শ্রেণি":"৭ম","রোল":"2","কুরআন":"77","আকাইদ":"84","আরবি ১ম":"60","আরবি ২য়":"60","বাংলা ১ম":"74","বাংলা ২য়":"40","ইংরেজি ১ম":"65","ইংরেজি ২য় (৫০)":"40","গণিত":"80","সাধারণ বিজ্ঞান":"69","বাঃ বিশ্ব":"57","কৃষি (ধারাবাহিক)":"57","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"849","গ্রেড":"A","CGPA":"4.00","মেধাক্রম":"1","মন্তব্য":""},{"ক্রমিক":"3","নাম":"মোঃ ফরহাদ রহমান","শ্রেণি":"৭ম","রোল":"3","কুরআন":"61","আকাইদ":"62","আরবি ১ম":"50","আরবি ২য়":"40","বাংলা ১ম":"57","বাংলা ২য়":"36","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"21","গণিত":"33","সাধারণ বিজ্ঞান":"50","বাঃ বিশ্ব":"54","কৃষি (ধারাবাহিক)":"47","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"632","গ্রেড":"B","CGPA":"3.00","মেধাক্রম":"12","মন্তব্য":""},{"ক্রমিক":"4","নাম":"মোছাঃ মরিয়ম খাতুন","শ্রেণি":"৭ম","রোল":"4","কুরআন":"82","আকাইদ":"80","আরবি ১ম":"65","আরবি ২য়":"56","বাংলা ১ম":"77","বাংলা ২য়":"42","ইংরেজি ১ম":"65","ইংরেজি ২য় (৫০)":"39","গণিত":"70","সাধারণ বিজ্ঞান":"58","বাঃ বিশ্ব":"70","কৃষি (ধারাবাহিক)":"60","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"849","গ্রেড":"A","CGPA":"4.00","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"5","নাম":"মোঃ মিজানুর রহমান","শ্রেণি":"৭ম","রোল":"5","কুরআন":"55","আকাইদ":"62","আরবি ১ম":"61","আরবি ২য়":"46","বাংলা ১ম":"48","বাংলা ২য়":"27","ইংরেজি ১ম":"43","ইংরেজি ২য় (৫০)":"25","গণিত":"53","সাধারণ বিজ্ঞান":"43","বাঃ বিশ্ব":"54","কৃষি (ধারাবাহিক)":"44","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"645","গ্রেড":"B","CGPA":"3.06","মেধাক্রম":"11","মন্তব্য":""},{"ক্রমিক":"6","নাম":"মোঃ মিজানুর রহমান","শ্রেণি":"৭ম","রোল":"6","কুরআন":"50","আকাইদ":"56","আরবি ১ম":"55","আরবি ২য়":"42","বাংলা ১ম":"57","বাংলা ২য়":"33","ইংরেজি ১ম":"42","ইংরেজি ২য় (৫০)":"25","গণিত":"25","সাধারণ বিজ্ঞান":"45","বাঃ বিশ্ব":"49","কৃষি (ধারাবাহিক)":"45","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"610","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"17","মন্তব্য":""},{"ক্রমিক":"7","নাম":"মোছাঃ নাজিরা জাহান","শ্রেণি":"৭ম","রোল":"7","কুরআন":"68","আকাইদ":"82","আরবি ১ম":"60","আরবি ২য়":"52","বাংলা ১ম":"74","বাংলা ২য়":"34","ইংরেজি ১ম":"62","ইংরেজি ২য় (৫০)":"40","গণিত":"86","সাধারণ বিজ্ঞান":"63","বাঃ বিশ্ব":"72","কৃষি (ধারাবাহিক)":"63","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"842","গ্রেড":"A-","CGPA":"3.94","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"8","নাম":"মোছাঃ রুমি আক্তার","শ্রেণি":"৭ম","রোল":"8","কুরআন":"73","আকাইদ":"73","আরবি ১ম":"55","আরবি ২য়":"48","বাংলা ১ম":"61","বাংলা ২য়":"39","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"19","গণিত":"81","সাধারণ বিজ্ঞান":"50","বাঃ বিশ্ব":"49","কৃষি (ধারাবাহিক)":"63","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"734","গ্রেড":"A-","CGPA":"3.50","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"9","নাম":"মোঃ নাঈম ইসলাম","শ্রেণি":"৭ম","রোল":"9","কুরআন":"53","আকাইদ":"43","আরবি ১ম":"43","আরবি ২য়":"35","বাংলা ১ম":"46","বাংলা ২য়":"37","ইংরেজি ১ম":"35","ইংরেজি ২য় (৫০)":"17","গণিত":"18","সাধারণ বিজ্ঞান":"38","বাঃ বিশ্ব":"41","কৃষি (ধারাবাহিক)":"33","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"522","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"20","মন্তব্য":""},{"ক্রমিক":"10","নাম":"মোঃ সজিব মিয়া","শ্রেণি":"৭ম","রোল":"10","কুরআন":"45","আকাইদ":"48","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"25","বাংলা ২য়":"36","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"33","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"63","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"514","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"22","মন্তব্য":""},{"ক্রমিক":"11","নাম":"মোঃ সৌরভ ইব্রাহিম","শ্রেণি":"৭ম","রোল":"11","কুরআন":"63","আকাইদ":"78","আরবি ১ম":"45","আরবি ২য়":"42","বাংলা ১ম":"46","বাংলা ২য়":"41","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"18","গণিত":"41","সাধারণ বিজ্ঞান":"56","বাঃ বিশ্ব":"59","কৃষি (ধারাবাহিক)":"40","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"648","গ্রেড":"B","CGPA":"3.11","মেধাক্রম":"10","মন্তব্য":""},{"ক্রমিক":"12","নাম":"মোঃ লিপন সরকার","শ্রেণি":"৭ম","রোল":"12","কুরআন":"53","আকাইদ":"48","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"37","বাংলা ২য়":"34","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"19","গণিত":"33","সাধারণ বিজ্ঞান":"47","বাঃ বিশ্ব":"47","কৃষি (ধারাবাহিক)":"38","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"540","গ্রেড":"C","CGPA":"2.61","মেধাক্রম":"16","মন্তব্য":""},{"ক্রমিক":"13","নাম":"মোঃ আলমা মুন","শ্রেণি":"৭ম","রোল":"13","কুরআন":"54","আকাইদ":"44","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"47","বাংলা ২য়":"30","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"33","সাধারণ বিজ্ঞান":"47","বাঃ বিশ্ব":"46","কৃষি (ধারাবাহিক)":"46","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"548","গ্রেড":"C","CGPA":"2.61","মেধাক্রম":"15","মন্তব্য":""},{"ক্রমিক":"14","নাম":"মোঃ রুবেল মিয়া","শ্রেণি":"৭ম","রোল":"14","কুরআন":"50","আকাইদ":"48","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"33","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"18","সাধারণ বিজ্ঞান":"25","বাঃ বিশ্ব":"39","কৃষি (ধারাবাহিক)":"25","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"470","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"32","মন্তব্য":""},{"ক্রমিক":"15","নাম":"মোছাঃ ফাতেমা খাতুন","শ্রেণি":"৭ম","রোল":"15","কুরআন":"64","আকাইদ":"73","আরবি ১ম":"56","আরবি ২য়":"40","বাংলা ১ম":"65","বাংলা ২য়":"30","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"22","গণিত":"75","সাধারণ বিজ্ঞান":"48","বাঃ বিশ্ব":"55","কৃষি (ধারাবাহিক)":"58","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"707","গ্রেড":"B","CGPA":"3.22","মেধাক্রম":"9","মন্তব্য":""},{"ক্রমিক":"16","নাম":"মোঃ খালিদ হাসান","শ্রেণি":"৭ম","রোল":"16","কুরআন":"33","আকাইদ":"62","আরবি ১ম":"33","আরবি ২য়":"36","বাংলা ১ম":"50","বাংলা ২য়":"32","ইংরেজি ১ম":"38","ইংরেজি ২য় (৫০)":"18","গণিত":"26","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"20","কৃষি (ধারাবাহিক)":"40","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"503","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"23","মন্তব্য":""},{"ক্রমিক":"17","নাম":"মোছাঃ সুমি আক্তার","শ্রেণি":"৭ম","রোল":"17","কুরআন":"60","আকাইদ":"60","আরবি ১ম":"40","আরবি ২য়":"40","বাংলা ১ম":"56","বাংলা ২য়":"22","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"35","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"68","কৃষি (ধারাবাহিক)":"35","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"585","গ্রেড":"C","CGPA":"2.89","মেধাক্রম":"14","মন্তব্য":""},{"ক্রমিক":"18","নাম":"মোঃ শাহিন আলম","শ্রেণি":"৭ম","রোল":"18","কুরআন":"33","আকাইদ":"53","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"26","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"19","গণিত":"5","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"26","কৃষি (ধারাবাহিক)":"24","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"416","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"40","মন্তব্য":""},{"ক্রমিক":"19","নাম":"মোছাঃ আশা মনি","শ্রেণি":"৭ম","রোল":"19","কুরআন":"51","আকাইদ":"44","আরবি ১ম":"52","আরবি ২য়":"45","বাংলা ১ম":"34","বাংলা ২য়":"17","ইংরেজি ১ম":"35","ইংরেজি ২য় (৫০)":"23","গণিত":"12","সাধারণ বিজ্ঞান":"19","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"33","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"477","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"30","মন্তব্য":""},{"ক্রমিক":"20","নাম":"মোঃ রাশেদুল ইসঃ","শ্রেণি":"৭ম","রোল":"20","কুরআন":"33","আকাইদ":"35","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"25","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"20","গণিত":"10","সাধারণ বিজ্ঞান":"27","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"25","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"420","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"39","মন্তব্য":""},{"ক্রমিক":"21","নাম":"মোঃ রহিম রিফাত","শ্রেণি":"৭ম","রোল":"21","কুরআন":"35","আকাইদ":"25","আরবি ১ম":"37","আরবি ২য়":"36","বাংলা ১ম":"24","বাংলা ২য়":"17","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"17","গণিত":"14","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"32","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"402","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"42","মন্তব্য":""},{"ক্রমিক":"22","নাম":"মোছাঃ সুমাইয়া","শ্রেণি":"৭ম","রোল":"22","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"23","নাম":"মোছাঃ মিতুন খাতুন","শ্রেণি":"৭ম","রোল":"23","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"24","নাম":"মোছাঃ মামনি আক্তার","শ্রেণি":"৭ম","রোল":"24","কুরআন":"70","আকাইদ":"51","আরবি ১ম":"60","আরবি ২য়":"42","বাংলা ১ম":"60","বাংলা ২য়":"38","ইংরেজি ১ম":"62","ইংরেজি ২য় (৫০)":"41","গণিত":"82","সাধারণ বিজ্ঞান":"53","বাঃ বিশ্ব":"65","কৃষি (ধারাবাহিক)":"29","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"737","গ্রেড":"A-","CGPA":"3.61","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"25","নাম":"মোছাঃ কুলছুম খাতুন","শ্রেণি":"৭ম","রোল":"25","কুরআন":"22","আকাইদ":"39","আরবি ১ম":"34","আরবি ২য়":"34","বাংলা ১ম":"34","বাংলা ২য়":"34","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"34","গণিত":"34","সাধারণ বিজ্ঞান":"34","বাঃ বিশ্ব":"34","কৃষি (ধারাবাহিক)":"42","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"491","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"26","মন্তব্য":""},{"ক্রমিক":"26","নাম":"মোঃ খাইরুল ইসঃ","শ্রেণি":"৭ম","রোল":"26","কুরআন":"65","আকাইদ":"70","আরবি ১ম":"40","আরবি ২য়":"43","বাংলা ১ম":"38","বাংলা ২য়":"30","ইংরেজি ১ম":"38","ইংরেজি ২য় (৫০)":"24","গণিত":"13","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"39","কৃষি (ধারাবাহিক)":"38","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"553","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"19","মন্তব্য":""},{"ক্রমিক":"27","নাম":"মোঃ মেরাজ হোসেন","শ্রেণি":"৭ম","রোল":"27","কুরআন":"35","আকাইদ":"53","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"42","বাংলা ২য়":"20","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"19","গণিত":"18","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক)":"35","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"470","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"33","মন্তব্য":""},{"ক্রমিক":"28","নাম":"মোঃ লাভলু মিয়া","শ্রেণি":"৭ম","রোল":"28","কুরআন":"35","আকাইদ":"60","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"17","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"16","সাধারণ বিজ্ঞান":"28","বাঃ বিশ্ব":"40","কৃষি (ধারাবাহিক)":"39","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"472","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"31","মন্তব্য":""},{"ক্রমিক":"29","নাম":"মোছাঃ মীম খাতুন","শ্রেণি":"৭ম","রোল":"29","কুরআন":"36","আকাইদ":"33","আরবি ১ম":"45","আরবি ২য়":"48","বাংলা ১ম":"41","বাংলা ২য়":"17","ইংরেজি ১ম":"56","ইংরেজি ২য় (৫০)":"21","গণিত":"7","সাধারণ বিজ্ঞান":"25","বাঃ বিশ্ব":"43","কৃষি (ধারাবাহিক)":"34","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"485","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"28","মন্তব্য":""},{"ক্রমিক":"30","নাম":"মোঃ রহমত আলী","শ্রেণি":"৭ম","রোল":"30","কুরআন":"26","আকাইদ":"52","আরবি ১ম":"29","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"20","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"23","গণিত":"17","সাধারণ বিজ্ঞান":"21","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"32","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"431","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"37","মন্তব্য":""},{"ক্রমিক":"31","নাম":"মোঃ হাসান মিয়া","শ্রেণি":"৭ম","রোল":"31","কুরআন":"33","আকাইদ":"34","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"24","বাংলা ২য়":"17","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"21","গণিত":"14","সাধারণ বিজ্ঞান":"10","বাঃ বিশ্ব":"17","কৃষি (ধারাবাহিক)":"33","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"382","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"48","মন্তব্য":""},{"ক্রমিক":"32","নাম":"মোঃ হোসাইন","শ্রেণি":"৭ম","রোল":"32","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"17","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"18","গণিত":"8","সাধারণ বিজ্ঞান":"8","বাঃ বিশ্ব":"17","কৃষি (ধারাবাহিক)":"34","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"388","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"45","মন্তব্য":""},{"ক্রমিক":"33","নাম":"মোঃ রিমন মিয়া","শ্রেণি":"৭ম","রোল":"33","কুরআন":"36","আকাইদ":"38","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"17","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"18","গণিত":"15","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"39","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"449","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"34","মন্তব্য":""},{"ক্রমিক":"34","নাম":"মোঃ বাইজিদ বোস্তামী","শ্রেণি":"৭ম","রোল":"34","কুরআন":"46","আকাইদ":"65","আরবি ১ম":"85","আরবি ২য়":"35","বাংলা ১ম":"38","বাংলা ২য়":"33","ইংরেজি ১ম":"35","ইংরেজি ২য় (৫০)":"20","গণিত":"20","সাধারণ বিজ্ঞান":"44","বাঃ বিশ্ব":"56","কৃষি (ধারাবাহিক)":"45","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"604","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"18","মন্তব্য":""},{"ক্রমিক":"35","নাম":"মোঃ রবিউল হাসান","শ্রেণি":"৭ম","রোল":"35","কুরআন":"20","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"25","বাংলা ২য়":"17","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"17","গণিত":"9","সাধারণ বিজ্ঞান":"14","বাঃ বিশ্ব":"13","কৃষি (ধারাবাহিক)":"34","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"361","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"50","মন্তব্য":""},{"ক্রমিক":"36","নাম":"সাদিয়া সুলতানা","শ্রেণি":"৭ম","রোল":"36","কুরআন":"34","আকাইদ":"45","আরবি ১ম":"33","আরবি ২য়":"40","বাংলা ১ম":"53","বাংলা ২য়":"28","ইংরেজি ১ম":"42","ইংরেজি ২য় (৫০)":"21","গণিত":"16","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"33","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"492","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"25","মন্তব্য":""},{"ক্রমিক":"37","নাম":"সিয়াম বাবু","শ্রেণি":"৭ম","রোল":"37","কুরআন":"22","আকাইদ":"38","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"17","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"23","গণিত":"25","সাধারণ বিজ্ঞান":"3","বাঃ বিশ্ব":"9","কৃষি (ধারাবাহিক)":"33","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"383","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"47","মন্তব্য":""},{"ক্রমিক":"38","নাম":"আশা মনি","শ্রেণি":"৭ম","রোল":"38","কুরআন":"43","আকাইদ":"45","আরবি ১ম":"45","আরবি ২য়":"40","বাংলা ১ম":"40","বাংলা ২য়":"24","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"18","গণিত":"39","সাধারণ বিজ্ঞান":"28","বাঃ বিশ্ব":"35","কৃষি (ধারাবাহিক)":"28","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"501","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"24","মন্তব্য":""},{"ক্রমিক":"39","নাম":"লোকমান আলী","শ্রেণি":"৭ম","রোল":"39","কুরআন":"20","আকাইদ":"27","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"20","বাংলা ২য়":"10","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"10","সাধারণ বিজ্ঞান":"16","বাঃ বিশ্ব":"13","কৃষি (ধারাবাহিক)":"26","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"340","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"52","মন্তব্য":""},{"ক্রমিক":"40","নাম":"হোসাইন","শ্রেণি":"৭ম","রোল":"40","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"41","নাম":"সুমাইয়া খাতুন","শ্রেণি":"৭ম","রোল":"41","কুরআন":"27","আকাইদ":"34","আরবি ১ম":"33","আরবি ২য়":"45","বাংলা ১ম":"33","বাংলা ২য়":"29","ইংরেজি ১ম":"50","ইংরেজি ২য় (৫০)":"17","গণিত":"6","সাধারণ বিজ্ঞান":"9","বাঃ বিশ্ব":"16","কৃষি (ধারাবাহিক)":"28","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"406","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"41","মন্তব্য":""},{"ক্রমিক":"42","নাম":"আঃ সালাম","শ্রেণি":"৭ম","রোল":"42","কুরআন":"15","আকাইদ":"15","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"15","বাংলা ২য়":"10","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"8","সাধারণ বিজ্ঞান":"7","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক)":"31","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"40","মোট":"312","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"55","মন্তব্য":""},{"ক্রমিক":"43","নাম":"আইভি খাতুন","শ্রেণি":"৭ম","রোল":"43","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"40","আরবি ২য়":"40","বাংলা ১ম":"33","বাংলা ২য়":"18","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"11","সাধারণ বিজ্ঞান":"21","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"30","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"422","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"38","মন্তব্য":""},{"ক্রমিক":"44","নাম":"হারুন অর রশিদ","শ্রেণি":"৭ম","রোল":"44","কুরআন":"37","আকাইদ":"15","আরবি ১ম":"33","আরবি ২য়":"35","বাংলা ১ম":"14","বাংলা ২য়":"10","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"19","গণিত":"8","সাধারণ বিজ্ঞান":"8","বাঃ বিশ্ব":"21","কৃষি (ধারাবাহিক)":"21","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"333","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"54","মন্তব্য":""},{"ক্রমিক":"45","নাম":"সিফাত হক","শ্রেণি":"৭ম","রোল":"45","কুরআন":"33","আকাইদ":"58","আরবি ১ম":"38","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"28","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"18","গণিত":"26","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"30","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"484","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"29","মন্তব্য":""},{"ক্রমিক":"46","নাম":"রাশিদা খাতুন","শ্রেণি":"৭ম","রোল":"46","কুরআন":"39","আকাইদ":"44","আরবি ১ম":"38","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"10","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"16","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"32","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"434","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"36","মন্তব্য":""},{"ক্রমিক":"47","নাম":"ছামিদুল","শ্রেণি":"৭ম","রোল":"47","কুরআন":"24","আকাইদ":"22","আরবি ১ম":"35","আরবি ২য়":"33","বাংলা ১ম":"16","বাংলা ২য়":"10","ইংরেজি ১ম":"36","ইংরেজি ২য় (৫০)":"18","গণিত":"7","সাধারণ বিজ্ঞান":"11","বাঃ বিশ্ব":"17","কৃষি (ধারাবাহিক)":"29","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"336","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"53","মন্তব্য":""},{"ক্রমিক":"48","নাম":"মামুন মিয়া","শ্রেণি":"৭ম","রোল":"48","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"49","নাম":"রাহেনা খাতুন","শ্রেণি":"৭ম","রোল":"49","কুরআন":"21","আকাইদ":"15","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"6","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"20","গণিত":"8","সাধারণ বিজ্ঞান":"23","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"20","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"363","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"49","মন্তব্য":""},{"ক্রমিক":"50","নাম":"ফাহিম মিয়া","শ্রেণি":"৭ম","রোল":"50","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"51","নাম":"রবিউল হাসান","শ্রেণি":"৭ম","রোল":"51","কুরআন":"25","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"45","বাংলা ১ম":"20","বাংলা ২য়":"10","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"17","গণিত":"8","সাধারণ বিজ্ঞান":"26","বাঃ বিশ্ব":"38","কৃষি (ধারাবাহিক)":"21","তথ্য":"46","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"396","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"44","মন্তব্য":""},{"ক্রমিক":"52","নাম":"শিমুল মিয়া","শ্রেণি":"৭ম","রোল":"52","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"53","নাম":"সৌরভ মিয়া","শ্রেণি":"৭ম","রোল":"53","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"54","নাম":"উম্মে কুলছুম","শ্রেণি":"৭ম","রোল":"54","কুরআন":"36","আকাইদ":"55","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"17","বাংলা ২য়":"21","ইংরেজি ১ম":"38","ইংরেজি ২য় (৫০)":"20","গণিত":"20","সাধারণ বিজ্ঞান":"30","বাঃ বিশ্ব":"34","কৃষি (ধারাবাহিক)":"20","তথ্য":"50","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"448","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"35","মন্তব্য":""},{"ক্রমিক":"55","নাম":"নাজমুল মিয়া","শ্রেণি":"৭ম","রোল":"55","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"56","নাম":"হেসনা খাতুন","শ্রেণি":"৭ম","রোল":"56","কুরআন":"16","আকাইদ":"27","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"15","বাংলা ২য়":"10","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"18","গণিত":"6","সাধারণ বিজ্ঞান":"23","বাঃ বিশ্ব":"37","কৃষি (ধারাবাহিক)":"20","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"356","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"51","মন্তব্য":""},{"ক্রমিক":"57","নাম":"মেহেদী হাসান","শ্রেণি":"৭ম","রোল":"57","কুরআন":"16","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"17","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"19","গণিত":"14","সাধারণ বিজ্ঞান":"26","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক)":"17","তথ্য":"46","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"397","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"43","মন্তব্য":""},{"ক্রমিক":"58","নাম":"আবু সাঈদ","শ্রেণি":"৭ম","রোল":"58","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"20","বাংলা ২য়":"5","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"21","গণিত":"14","সাধারণ বিজ্ঞান":"25","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"18","তথ্য":"45","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"387","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"46","মন্তব্য":""},{"ক্রমিক":"59","নাম":"মাহিয়া আক্তার","শ্রেণি":"৭ম","রোল":"59","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"60","নাম":"রুমানা আক্তার","শ্রেণি":"৭ম","রোল":"60","কুরআন":"58","আকাইদ":"62","আরবি ১ম":"46","আরবি ২য়":"40","বাংলা ১ম":"61","বাংলা ২য়":"29","ইংরেজি ১ম":"60","ইংরেজি ২য় (৫০)":"27","গণিত":"40","সাধারণ বিজ্ঞান":"43","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"18","তথ্য":"63","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"623","গ্রেড":"C","CGPA":"2.94","মেধাক্রম":"13","মন্তব্য":""},{"ক্রমিক":"61","নাম":"সীমা খাতুন","শ্রেণি":"৭ম","রোল":"61","কুরআন":"40","আকাইদ":"53","আরবি ১ম":"48","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"27","ইংরেজি ১ম":"40","ইংরেজি ২য় (৫০)":"25","গণিত":"11","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"34","কৃষি (ধারাবাহিক)":"18","তথ্য":"53","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"490","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"27","মন্তব্য":""},{"ক্রমিক":"62","নাম":"ইসতিয়াদ আহমেদ","শ্রেণি":"৭ম","রোল":"62","কুরআন":"65","আকাইদ":"80","আরবি ১ম":"52","আরবি ২য়":"40","বাংলা ১ম":"75","বাংলা ২য়":"41","ইংরেজি ১ম":"57","ইংরেজি ২য় (৫০)":"40","গণিত":"43","সাধারণ বিজ্ঞান":"52","বাঃ বিশ্ব":"53","কৃষি (ধারাবাহিক)":"23","তথ্য":"72","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"737","গ্রেড":"B","CGPA":"3.44","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"63","নাম":"সাবু মিয়া","শ্রেণি":"৭ম","রোল":"63","কুরআন":"55","আকাইদ":"61","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"25","ইংরেজি ১ম":"33","ইংরেজি ২য় (৫০)":"23","গণিত":"33","সাধারণ বিজ্ঞান":"35","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"22","তথ্য":"55","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"517","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"21","মন্তব্য":""},{"ক্রমিক":"64","নাম":"আরিফুল ইসলাম","শ্রেণি":"৭ম","রোল":"64","কুরআন":"56","আকাইদ":"77","আরবি ১ম":"50","আরবি ২য়":"40","বাংলা ১ম":"60","বাংলা ২য়":"41","ইংরেজি ১ম":"35","ইংরেজি ২য় (৫০)":"24","গণিত":"89","সাধারণ বিজ্ঞান":"50","বাঃ বিশ্ব":"52","কৃষি (ধারাবাহিক)":"23","তথ্য":"70","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"710","গ্রেড":"B","CGPA":"3.39","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"65","নাম":"আরিফ হোসেন","শ্রেণি":"৭ম","রোল":"65","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"}]},"8":{"headers":["ক্রমিক","নাম","শ্রেণি","রোল","কুরআন","আকাইদ","আরবি ১ম","আরবি ২য়","বাংলা ১ম","বাংলা ২য়","ইংরেজি ১ম","ইংরেজি ২য় (৫০)","গণিত","সাধারণ বিজ্ঞান","বাঃ বিশ্ব","কৃষি (ধারাবাহিক)","তথ্য","শাঃ শিক্ষা (ধারাবাহিক)","মোট","গ্রেড","CGPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোছাঃ আবিদাতুন রহমান","শ্রেণি":"৮ম","রোল":"1","কুরআন":"89","আকাইদ":"87","আরবি ১ম":"65","আরবি ২য়":"51","বাংলা ১ম":"88","বাংলা ২য়":"37","ইংরেজি ১ম":"70","ইংরেজি ২য় (৫০)":"45","গণিত":"21","সাধারণ বিজ্ঞান":"72","বাঃ বিশ্ব":"78","কৃষি (ধারাবাহিক)":"67","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"858","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"2","নাম":"মিনহা আক্তার","শ্রেণি":"৮ম","রোল":"2","কুরআন":"88","আকাইদ":"81","আরবি ১ম":"68","আরবি ২য়":"50","বাংলা ১ম":"53","বাংলা ২য়":"32","ইংরেজি ১ম":"64","ইংরেজি ২য় (৫০)":"42","গণিত":"21","সাধারণ বিজ্ঞান":"71","বাঃ বিশ্ব":"80","কৃষি (ধারাবাহিক)":"72","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"808","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"3","নাম":"আয়শা খাতুন","শ্রেণি":"৮ম","রোল":"3","কুরআন":"80","আকাইদ":"78","আরবি ১ম":"70","আরবি ২য়":"46","বাংলা ১ম":"64","বাংলা ২য়":"38","ইংরেজি ১ম":"37","ইংরেজি ২য় (৫০)":"33","গণিত":"85","সাধারণ বিজ্ঞান":"71","বাঃ বিশ্ব":"71","কৃষি (ধারাবাহিক)":"61","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"45","মোট":"821","গ্রেড":"A-","CGPA":"3.94","মেধাক্রম":"1","মন্তব্য":""},{"ক্রমিক":"4","নাম":"মোবাশ্বিরা খাতুন","শ্রেণি":"৮ম","রোল":"4","কুরআন":"83","আকাইদ":"57","আরবি ১ম":"60","আরবি ২য়":"40","বাংলা ১ম":"54","বাংলা ২য়":"40","ইংরেজি ১ম":"56","ইংরেজি ২য় (৫০)":"30","গণিত":"20","সাধারণ বিজ্ঞান":"51","বাঃ বিশ্ব":"68","কৃষি (ধারাবাহিক)":"67","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"711","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"9","মন্তব্য":""},{"ক্রমিক":"5","নাম":"উম্মে কুলসুম","শ্রেণি":"৮ম","রোল":"5","কুরআন":"77","আকাইদ":"70","আরবি ১ম":"58","আরবি ২য়":"48","বাংলা ১ম":"70","বাংলা ২য়":"35","ইংরেজি ১ম":"57","ইংরেজি ২য় (৫০)":"25","গণিত":"91","সাধারণ বিজ্ঞান":"56","বাঃ বিশ্ব":"62","কৃষি (ধারাবাহিক)":"61","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"794","গ্রেড":"A-","CGPA":"3.72","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"6","নাম":"আখি খাতুন","শ্রেণি":"৮ম","রোল":"6","কুরআন":"73","আকাইদ":"72","আরবি ১ম":"50","আরবি ২য়":"34","বাংলা ১ম":"56","বাংলা ২য়":"35","ইংরেজি ১ম":"34","ইংরেজি ২য় (৫০)":"17","গণিত":"18","সাধারণ বিজ্ঞান":"68","বাঃ বিশ্ব":"57","কৃষি (ধারাবাহিক)":"35","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"631","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"13","মন্তব্য":""},{"ক্রমিক":"7","নাম":"আরিফুজ্জামান","শ্রেণি":"৮ম","রোল":"7","কুরআন":"48","আকাইদ":"63","আরবি ১ম":"37","আরবি ২য়":"33","বাংলা ১ম":"47","বাংলা ২য়":"29","ইংরেজি ১ম":"21","ইংরেজি ২য় (৫০)":"0","গণিত":"14","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"40","কৃষি (ধারাবাহিক)":"40","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"489","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"19","মন্তব্য":""},{"ক্রমিক":"8","নাম":"মনিরুজ্জামান","শ্রেণি":"৮ম","রোল":"8","কুরআন":"62","আকাইদ":"82","আরবি ১ম":"52","আরবি ২য়":"50","বাংলা ১ম":"64","বাংলা ২য়":"28","ইংরেজি ১ম":"85","ইংরেজি ২য় (৫০)":"45","গণিত":"80","সাধারণ বিজ্ঞান":"50","বাঃ বিশ্ব":"55","কৃষি (ধারাবাহিক)":"37","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"775","গ্রেড":"A-","CGPA":"3.89","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"9","নাম":"ঈশা মনি","শ্রেণি":"৮ম","রোল":"9","কুরআন":"86","আকাইদ":"70","আরবি ১ম":"51","আরবি ২য়":"40","বাংলা ১ম":"62","বাংলা ২য়":"26","ইংরেজি ১ম":"40","ইংরেজি ২য় (৫০)":"21","গণিত":"60","সাধারণ বিজ্ঞান":"76","বাঃ বিশ্ব":"71","কৃষি (ধারাবাহিক)":"61","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"749","গ্রেড":"A-","CGPA":"3.67","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"10","নাম":"ফরিদা খাতুন","শ্রেণি":"৮ম","রোল":"10","কুরআন":"77","আকাইদ":"80","আরবি ১ম":"51","আরবি ২য়":"40","বাংলা ১ম":"50","বাংলা ২য়":"36","ইংরেজি ১ম":"55","ইংরেজি ২য় (৫০)":"35","গণিত":"69","সাধারণ বিজ্ঞান":"74","বাঃ বিশ্ব":"60","কৃষি (ধারাবাহিক)":"66","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"778","গ্রেড":"A-","CGPA":"3.72","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"11","নাম":"সীমা খাতুন","শ্রেণি":"৮ম","রোল":"11","কুরআন":"61","আকাইদ":"56","আরবি ১ম":"46","আরবি ২য়":"33","বাংলা ১ম":"23","বাংলা ২য়":"25","ইংরেজি ১ম":"16","ইংরেজি ২য় (৫০)":"6","গণিত":"16","সাধারণ বিজ্ঞান":"58","বাঃ বিশ্ব":"50","কৃষি (ধারাবাহিক)":"56","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"530","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"16","মন্তব্য":""},{"ক্রমিক":"12","নাম":"উমর ফারুক","শ্রেণি":"৮ম","রোল":"12","কুরআন":"43","আকাইদ":"45","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"38","বাংলা ২য়":"17","ইংরেজি ১ম":"45","ইংরেজি ২য় (৫০)":"34","গণিত":"13","সাধারণ বিজ্ঞান":"36","বাঃ বিশ্ব":"52","কৃষি (ধারাবাহিক)":"57","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"527","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"17","মন্তব্য":""},{"ক্রমিক":"13","নাম":"নুরাইয়া ইয়াসমিন","শ্রেণি":"৮ম","রোল":"13","কুরআন":"83","আকাইদ":"77","আরবি ১ম":"59","আরবি ২য়":"50","বাংলা ১ম":"50","বাংলা ২য়":"18","ইংরেজি ১ম":"23","ইংরেজি ২য় (৫০)":"8","গণিত":"20","সাধারণ বিজ্ঞান":"63","বাঃ বিশ্ব":"63","কৃষি (ধারাবাহিক)":"62","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"657","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"12","মন্তব্য":""},{"ক্রমিক":"14","নাম":"মৌসুমীখাতুন","শ্রেণি":"৮ম","রোল":"14","কুরআন":"66","আকাইদ":"83","আরবি ১ম":"55","আরবি ২য়":"46","বাংলা ১ম":"55","বাংলা ২য়":"32","ইংরেজি ১ম":"45","ইংরেজি ২য় (৫০)":"20","গণিত":"12","সাধারণ বিজ্ঞান":"58","বাঃ বিশ্ব":"52","কৃষি (ধারাবাহিক)":"55","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"659","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"11","মন্তব্য":""},{"ক্রমিক":"15","নাম":"মরিয়ম খাতুন","শ্রেণি":"৮ম","রোল":"15","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"16","নাম":"সাথী আক্তার","শ্রেণি":"৮ম","রোল":"16","কুরআন":"87","আকাইদ":"86","আরবি ১ম":"62","আরবি ২য়":"60","বাংলা ১ম":"60","বাংলা ২য়":"25","ইংরেজি ১ম":"24","ইংরেজি ২য় (৫০)":"5","গণিত":"21","সাধারণ বিজ্ঞান":"44","বাঃ বিশ্ব":"68","কৃষি (ধারাবাহিক)":"65","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"44","মোট":"690","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"10","মন্তব্য":""},{"ক্রমিক":"17","নাম":"তৈয়ব আলী","শ্রেণি":"৮ম","রোল":"17","কুরআন":"72","আকাইদ":"65","আরবি ১ম":"38","আরবি ২য়":"33","বাংলা ১ম":"54","বাংলা ২য়":"28","ইংরেজি ১ম":"44","ইংরেজি ২য় (৫০)":"27","গণিত":"13","সাধারণ বিজ্ঞান":"45","বাঃ বিশ্ব":"42","কৃষি (ধারাবাহিক)":"45","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"587","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"14","মন্তব্য":""},{"ক্রমিক":"18","নাম":"আকতারা খাতুন","শ্রেণি":"৮ম","রোল":"18","কুরআন":"64","আকাইদ":"73","আরবি ১ম":"18","আরবি ২য়":"52","বাংলা ১ম":"44","বাংলা ২য়":"26","ইংরেজি ১ম":"53","ইংরেজি ২য় (৫০)":"28","গণিত":"75","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"54","কৃষি (ধারাবাহিক)":"56","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"43","মোট":"661","গ্রেড":"B","CGPA":"3.17","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"19","নাম":"রুহুল আমিন","শ্রেণি":"৮ম","রোল":"19","কুরআন":"57","আকাইদ":"50","আরবি ১ম":"42","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"17","ইংরেজি ১ম":"53","ইংরেজি ২য় (৫০)":"38","গণিত":"12","সাধারণ বিজ্ঞান":"43","বাঃ বিশ্ব":"46","কৃষি (ধারাবাহিক)":"48","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"554","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"15","মন্তব্য":""},{"ক্রমিক":"20","নাম":"রাসেল মিয়া","শ্রেণি":"৮ম","রোল":"20","কুরআন":"38","আকাইদ":"50","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"26","বাংলা ২য়":"17","ইংরেজি ১ম":"51","ইংরেজি ২য় (৫০)":"39","গণিত":"13","সাধারণ বিজ্ঞান":"47","বাঃ বিশ্ব":"46","কৃষি (ধারাবাহিক)":"42","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"515","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"18","মন্তব্য":""},{"ক্রমিক":"21","নাম":"ছামাউল হোসেন","শ্রেণি":"৮ম","রোল":"21","কুরআন":"42","আকাইদ":"46","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"17","ইংরেজি ১ম":"18","ইংরেজি ২য় (৫০)":"8","গণিত":"10","সাধারণ বিজ্ঞান":"44","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"48","তথ্য":"43","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"450","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"22","মন্তব্য":""},{"ক্রমিক":"22","নাম":"নুরনবী মিয়া","শ্রেণি":"৮ম","রোল":"22","কুরআন":"47","আকাইদ":"42","আরবি ১ম":"36","আরবি ২য়":"33","বাংলা ১ম":"34","বাংলা ২য়":"15","ইংরেজি ১ম":"16","ইংরেজি ২য় (৫০)":"3","গণিত":"6","সাধারণ বিজ্ঞান":"27","বাঃ বিশ্ব":"41","কৃষি (ধারাবাহিক)":"56","তথ্য":"41","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"438","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"24","মন্তব্য":""},{"ক্রমিক":"23","নাম":"আরিফা খাতুন","শ্রেণি":"৮ম","রোল":"23","কুরআন":"55","আকাইদ":"63","আরবি ১ম":"46","আরবি ২য়":"33","বাংলা ১ম":"22","বাংলা ২য়":"15","ইংরেজি ১ম":"12","ইংরেজি ২য় (৫০)":"6","গণিত":"34","সাধারণ বিজ্ঞান":"26","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"47","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"473","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"21","মন্তব্য":""},{"ক্রমিক":"24","নাম":"জেসমিন খাতুন","শ্রেণি":"৮ম","রোল":"24","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"25","নাম":"রোজিনা খাতুন","শ্রেণি":"৮ম","রোল":"25","কুরআন":"50","আকাইদ":"54","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"40","বাংলা ২য়":"17","ইংরেজি ১ম":"15","ইংরেজি ২য় (৫০)":"4","গণিত":"4","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"22","কৃষি (ধারাবাহিক)":"50","তথ্য":"42","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"439","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"23","মন্তব্য":""},{"ক্রমিক":"26","নাম":"মারুফা খাতুন","শ্রেণি":"৮ম","রোল":"26","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"27","নাম":"নাইমুল ইসলাম","শ্রেণি":"৮ম","রোল":"27","কুরআন":"45","আকাইদ":"38","আরবি ১ম":"36","আরবি ২য়":"33","বাংলা ১ম":"25","বাংলা ২য়":"14","ইংরেজি ১ম":"8","ইংরেজি ২য় (৫০)":"4","গণিত":"6","সাধারণ বিজ্ঞান":"24","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"46","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"391","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"26","মন্তব্য":""},{"ক্রমিক":"28","নাম":"মনিরুল ইসলাম","শ্রেণি":"৮ম","রোল":"28","কুরআন":"46","আকাইদ":"52","আরবি ১ম":"38","আরবি ২য়":"33","বাংলা ১ম":"26","বাংলা ২য়":"12","ইংরেজি ১ম":"20","ইংরেজি ২য় (৫০)":"8","গণিত":"6","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"46","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"433","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"25","মন্তব্য":""},{"ক্রমিক":"29","নাম":"মারুফা খাতুন","শ্রেণি":"৮ম","রোল":"29","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"30","নাম":"শেফালী খাতুন","শ্রেণি":"৮ম","রোল":"30","কুরআন":"16","আকাইদ":"22","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"27","বাংলা ২য়":"13","ইংরেজি ১ম":"13","ইংরেজি ২য় (৫০)":"3","গণিত":"9","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"37","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"339","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"33","মন্তব্য":""},{"ক্রমিক":"31","নাম":"সাথী খাতুন","শ্রেণি":"৮ম","রোল":"31","কুরআন":"70","আকাইদ":"47","আরবি ১ম":"36","আরবি ২য়":"33","বাংলা ১ম":"24","বাংলা ২য়":"26","ইংরেজি ১ম":"25","ইংরেজি ২য় (৫০)":"17","গণিত":"8","সাধারণ বিজ্ঞান":"39","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক)":"33","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"42","মোট":"475","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"20","মন্তব্য":""},{"ক্রমিক":"32","নাম":"মুক্তা খাতুন","শ্রেণি":"৮ম","রোল":"32","কুরআন":"33","আকাইদ":"20","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"19","বাংলা ২য়":"10","ইংরেজি ১ম":"7","ইংরেজি ২য় (৫০)":"2","গণিত":"8","সাধারণ বিজ্ঞান":"10","বাঃ বিশ্ব":"36","কৃষি (ধারাবাহিক)":"54","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"345","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"32","মন্তব্য":""},{"ক্রমিক":"33","নাম":"রুমি খাতুন","শ্রেণি":"৮ম","রোল":"33","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"34","নাম":"বাইজিদ","শ্রেণি":"৮ম","রোল":"34","কুরআন":"34","আকাইদ":"34","আরবি ১ম":"37","আরবি ২য়":"35","বাংলা ১ম":"18","বাংলা ২য়":"9","ইংরেজি ১ম":"13","ইংরেজি ২য় (৫০)":"4","গণিত":"6","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"35","কৃষি (ধারাবাহিক)":"35","তথ্য":"37","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"371","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"27","মন্তব্য":""},{"ক্রমিক":"35","নাম":"হাসান মিয়া","শ্রেণি":"৮ম","রোল":"35","কুরআন":"33","আকাইদ":"35","আরবি ১ম":"34","আরবি ২য়":"34","বাংলা ১ম":"19","বাংলা ২য়":"6","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"2","গণিত":"6","সাধারণ বিজ্ঞান":"21","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"40","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"348","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"31","মন্তব্য":""},{"ক্রমিক":"36","নাম":"সাদিকুন্নাহার","শ্রেণি":"৮ম","রোল":"36","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"34","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"11","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"0","গণিত":"10","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"26","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"350","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"30","মন্তব্য":""},{"ক্রমিক":"37","নাম":"জোবাইদুল ইসলাম","শ্রেণি":"৮ম","রোল":"37","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"38","নাম":"আলমিনা খাতুন","শ্রেণি":"৮ম","রোল":"38","কুরআন":"10","আকাইদ":"24","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"19","বাংলা ২য়":"5","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"3","গণিত":"18","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক)":"38","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"40","মোট":"299","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"37","মন্তব্য":""},{"ক্রমিক":"39","নাম":"নাহিদ হাসান","শ্রেণি":"৮ম","রোল":"39","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"40","নাম":"শাহিন হাসান","শ্রেণি":"৮ম","রোল":"40","কুরআন":"33","আকাইদ":"38","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"17","বাংলা ২য়":"10","ইংরেজি ১ম":"0","ইংরেজি ২য় (৫০)":"1","গণিত":"9","সাধারণ বিজ্ঞান":"9","বাঃ বিশ্ব":"17","কৃষি (ধারাবাহিক)":"27","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"40","মোট":"306","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"36","মন্তব্য":""},{"ক্রমিক":"41","নাম":"মোছলেম মিয়া","শ্রেণি":"৮ম","রোল":"41","কুরআন":"33","আকাইদ":"41","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"11","বাংলা ২য়":"11","ইংরেজি ১ম":"9","ইংরেজি ২য় (৫০)":"1","গণিত":"7","সাধারণ বিজ্ঞান":"13","বাঃ বিশ্ব":"24","কৃষি (ধারাবাহিক)":"33","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"328","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"35","মন্তব্য":""},{"ক্রমিক":"42","নাম":"সাদিয়া আক্তার","শ্রেণি":"৮ম","রোল":"42","কুরআন":"20","আকাইদ":"33","আরবি ১ম":"39","আরবি ২য়":"33","বাংলা ১ম":"26","বাংলা ২য়":"10","ইংরেজি ১ম":"8","ইংরেজি ২য় (৫০)":"2","গণিত":"6","সাধারণ বিজ্ঞান":"33","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"41","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"365","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"28","মন্তব্য":""},{"ক্রমিক":"43","নাম":"শাহিন আলম","শ্রেণি":"৮ম","রোল":"43","কুরআন":"33","আকাইদ":"42","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"13","বাংলা ২য়":"11","ইংরেজি ১ম":"6","ইংরেজি ২য় (৫০)":"1","গণিত":"6","সাধারণ বিজ্ঞান":"17","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক)":"33","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"332","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"34","মন্তব্য":""},{"ক্রমিক":"44","নাম":"খোকা মিয়া","শ্রেণি":"৮ম","রোল":"44","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"45","নাম":"ইসমাইল হোসেন","শ্রেণি":"৮ম","রোল":"45","কুরআন":"15","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"17","বাংলা ২য়":"8","ইংরেজি ১ম":"5","ইংরেজি ২য় (৫০)":"2","গণিত":"5","সাধারণ বিজ্ঞান":"9","বাঃ বিশ্ব":"15","কৃষি (ধারাবাহিক)":"33","তথ্য":"40","শাঃ শিক্ষা (ধারাবাহিক)":"40","মোট":"288","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"39","মন্তব্য":""},{"ক্রমিক":"46","নাম":"রাকিবুল হাসান","শ্রেণি":"৮ম","রোল":"46","কুরআন":"20","আকাইদ":"21","আরবি ১ম":"36","আরবি ২য়":"33","বাংলা ১ম":"14","বাংলা ২য়":"7","ইংরেজি ১ম":"4","ইংরেজি ২য় (৫০)":"0","গণিত":"5","সাধারণ বিজ্ঞান":"18","বাঃ বিশ্ব":"25","কৃষি (ধারাবাহিক)":"34","তথ্য":"38","শাঃ শিক্ষা (ধারাবাহিক)":"40","মোট":"295","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"38","মন্তব্য":""},{"ক্রমিক":"47","নাম":"মনোয়ার হোসেন","শ্রেণি":"৮ম","রোল":"47","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"48","নাম":"মিনহাজুল","শ্রেণি":"৮ম","রোল":"48","কুরআন":"33","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"20","বাংলা ২য়":"11","ইংরেজি ১ম":"16","ইংরেজি ২য় (৫০)":"0","গণিত":"8","সাধারণ বিজ্ঞান":"16","বাঃ বিশ্ব":"33","কৃষি (ধারাবাহিক)":"45","তথ্য":"39","শাঃ শিক্ষা (ধারাবাহিক)":"41","মোট":"361","গ্রেড":"F","CGPA":"0.00","মেধাক্রম":"29","মন্তব্য":""},{"ক্রমিক":"49","নাম":"লাবিব হাসান","শ্রেণি":"৮ম","রোল":"49","কুরআন":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য় (৫০)":"","গণিত":"","সাধারণ বিজ্ঞান":"","বাঃ বিশ্ব":"","কৃষি (ধারাবাহিক)":"","তথ্য":"","শাঃ শিক্ষা (ধারাবাহিক)":"","মোট":"","গ্রেড":"","CGPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"}]},"9":{"headers":["ক্রমিক","নাম","রোল","বিভাগ","কুরআন","হাদিস","আকাইদ","আরবি ১ম","আরবি ২য়","বাংলা ১ম","বাংলা ২য়","ইংরেজি ১ম","ইংরেজি ২য়","গণিত","রসায়ন/ইতিহাস","জীব","পদার্থ","কৃষি (ঐচ্ছিক)","তথ্য (লিখিত+২০)","শারীরিক শিক্ষা (৫০)","মোট নম্বর","গ্রেড","GPA","মেধাক্রম","মন্তব্য"],"students":[{"ক্রমিক":"1","নাম":"মোছাঃ সুমাইয়া খাতুন","রোল":"1","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"2","নাম":"মোঃ আবুতালহা","রোল":"2","বিভাগ":"বিজ্ঞান","কুরআন":"75","হাদিস":"75","আকাইদ":"60","আরবি ১ম":"42","আরবি ২য়":"47","বাংলা ১ম":"47","বাংলা ২য়":"70","ইংরেজি ১ম":"43","ইংরেজি ২য়":"42","গণিত":"33","রসায়ন/ইতিহাস":"45","জীব":"60","পদার্থ":"57","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"45","মোট নম্বর":"828","গ্রেড":"B","GPA":"3.38","মেধাক্রম":"1","মন্তব্য":""},{"ক্রমিক":"3","নাম":"তাছলিমা খাতুন","রোল":"3","বিভাগ":"সাধারণ","কুরআন":"60","হাদিস":"63","আকাইদ":"63","আরবি ১ম":"41","আরবি ২য়":"47","বাংলা ১ম":"63","বাংলা ২য়":"71","ইংরেজি ১ম":"33","ইংরেজি ২য়":"17","গণিত":"8","রসায়ন/ইতিহাস":"70","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"65","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"45","মোট নম্বর":"687","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"3","মন্তব্য":""},{"ক্রমিক":"4","নাম":"জান্নাতারা বিথি","রোল":"4","বিভাগ":"বিজ্ঞান","কুরআন":"70","হাদিস":"71","আকাইদ":"65","আরবি ১ম":"60","আরবি ২য়":"61","বাংলা ১ম":"52","বাংলা ২য়":"61","ইংরেজি ১ম":"43","ইংরেজি ২য়":"35","গণিত":"33","রসায়ন/ইতিহাস":"52","জীব":"37","পদার্থ":"33","কৃষি (ঐচ্ছিক)":"62","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"45","মোট নম্বর":"822","গ্রেড":"B","GPA":"3.29","মেধাক্রম":"2","মন্তব্য":""},{"ক্রমিক":"5","নাম":"সাদিয়া খাতুন","রোল":"5","বিভাগ":"সাধারণ","কুরআন":"70","হাদিস":"70","আকাইদ":"62","আরবি ১ম":"35","আরবি ২য়":"44","বাংলা ১ম":"49","বাংলা ২য়":"48","ইংরেজি ১ম":"25","ইংরেজি ২য়":"11","গণিত":"12","রসায়ন/ইতিহাস":"62","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"55","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"44","মোট নম্বর":"627","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"5","মন্তব্য":""},{"ক্রমিক":"6","নাম":"ইমরান","রোল":"6","বিভাগ":"বিজ্ঞান","কুরআন":"52","হাদিস":"65","আকাইদ":"55","আরবি ১ম":"20","আরবি ২য়":"5","বাংলা ১ম":"49","বাংলা ২য়":"61","ইংরেজি ১ম":"41","ইংরেজি ২য়":"26","গণিত":"8","রসায়ন/ইতিহাস":"34","জীব":"50","পদার্থ":"23","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"618","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"6","মন্তব্য":""},{"ক্রমিক":"7","নাম":"উমর ফারুক","রোল":"7","বিভাগ":"সাধারণ","কুরআন":"60","হাদিস":"65","আকাইদ":"55","আরবি ১ম":"33","আরবি ২য়":"14","বাংলা ১ম":"35","বাংলা ২য়":"52","ইংরেজি ১ম":"40","ইংরেজি ২য়":"17","গণিত":"7","রসায়ন/ইতিহাস":"44","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"46","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"551","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"11","মন্তব্য":""},{"ক্রমিক":"8","নাম":"আবুল কালাম","রোল":"8","বিভাগ":"সাধারণ","কুরআন":"36","হাদিস":"35","আকাইদ":"40","আরবি ১ম":"27","আরবি ২য়":"3","বাংলা ১ম":"21","বাংলা ২য়":"42","ইংরেজি ১ম":"33","ইংরেজি ২য়":"16","গণিত":"10","রসায়ন/ইতিহাস":"31","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"35","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"411","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"37","মন্তব্য":""},{"ক্রমিক":"9","নাম":"তাছলিমা","রোল":"9","বিভাগ":"সাধারণ","কুরআন":"55","হাদিস":"62","আকাইদ":"61","আরবি ১ম":"35","আরবি ২য়":"37","বাংলা ১ম":"45","বাংলা ২য়":"43","ইংরেজি ১ম":"23","ইংরেজি ২য়":"4","গণিত":"7","রসায়ন/ইতিহাস":"34","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"533","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"12","মন্তব্য":""},{"ক্রমিক":"10","নাম":"সাদিকুর রহমান","রোল":"10","বিভাগ":"সাধারণ","কুরআন":"50","হাদিস":"48","আকাইদ":"54","আরবি ১ম":"24","আরবি ২য়":"1","বাংলা ১ম":"47","বাংলা ২য়":"53","ইংরেজি ১ম":"24","ইংরেজি ২য়":"33","গণিত":"33","রসায়ন/ইতিহাস":"38","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"528","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"16","মন্তব্য":""},{"ক্রমিক":"11","নাম":"রাব্বি হাসান","রোল":"11","বিভাগ":"সাধারণ","কুরআন":"60","হাদিস":"62","আকাইদ":"48","আরবি ১ম":"33","আরবি ২য়":"6","বাংলা ১ম":"45","বাংলা ২য়":"46","ইংরেজি ১ম":"18","ইংরেজি ২য়":"38","গণিত":"15","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"37","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"523","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"17","মন্তব্য":""},{"ক্রমিক":"12","নাম":"খাইরুল ইসলাম","রোল":"12","বিভাগ":"সাধারণ","কুরআন":"38","হাদিস":"37","আকাইদ":"43","আরবি ১ম":"20","আরবি ২য়":"1","বাংলা ১ম":"27","বাংলা ২য়":"36","ইংরেজি ১ম":"33","ইংরেজি ২য়":"39","গণিত":"6","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"38","তথ্য (লিখিত+২০)":"43","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"436","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"33","মন্তব্য":""},{"ক্রমিক":"13","নাম":"পলাশ খন্দকার","রোল":"13","বিভাগ":"সাধারণ","কুরআন":"50","হাদিস":"55","আকাইদ":"40","আরবি ১ম":"33","আরবি ২য়":"1","বাংলা ১ম":"42","বাংলা ২য়":"40","ইংরেজি ১ম":"36","ইংরেজি ২য়":"43","গণিত":"10","রসায়ন/ইতিহাস":"22","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"501","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"20","মন্তব্য":""},{"ক্রমিক":"14","নাম":"আব্দুল্লাহ","রোল":"14","বিভাগ":"সাধারণ","কুরআন":"48","হাদিস":"61","আকাইদ":"54","আরবি ১ম":"33","আরবি ২য়":"5","বাংলা ১ম":"42","বাংলা ২য়":"40","ইংরেজি ১ম":"47","ইংরেজি ২য়":"35","গণিত":"12","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"35","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"530","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"15","মন্তব্য":""},{"ক্রমিক":"15","নাম":"নাঈম হাসান","রোল":"15","বিভাগ":"সাধারণ","কুরআন":"38","হাদিস":"34","আকাইদ":"40","আরবি ১ম":"21","আরবি ২য়":"4","বাংলা ১ম":"9","বাংলা ২য়":"40","ইংরেজি ১ম":"38","ইংরেজি ২য়":"35","গণিত":"11","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"36","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"422","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"35","মন্তব্য":""},{"ক্রমিক":"16","নাম":"পারভেজ","রোল":"16","বিভাগ":"সাধারণ","কুরআন":"40","হাদিস":"33","আকাইদ":"40","আরবি ১ম":"29","আরবি ২য়":"10","বাংলা ১ম":"21","বাংলা ২য়":"33","ইংরেজি ১ম":"17","ইংরেজি ২য়":"2","গণিত":"7","রসায়ন/ইতিহাস":"19","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"50","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"384","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"40","মন্তব্য":""},{"ক্রমিক":"17","নাম":"সাদিকুল ইসলাম","রোল":"17","বিভাগ":"সাধারণ","কুরআন":"41","হাদিস":"65","আকাইদ":"50","আরবি ১ম":"33","আরবি ২য়":"8","বাংলা ১ম":"49","বাংলা ২য়":"44","ইংরেজি ১ম":"20","ইংরেজি ২য়":"4","গণিত":"6","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"50","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"485","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"22","মন্তব্য":""},{"ক্রমিক":"18","নাম":"রাকিবুল","রোল":"18","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"19","নাম":"রেজাউল করিম","রোল":"19","বিভাগ":"বিজ্ঞান","কুরআন":"50","হাদিস":"35","আকাইদ":"58","আরবি ১ম":"33","আরবি ২য়":"5","বাংলা ১ম":"49","বাংলা ২য়":"59","ইংরেজি ১ম":"44","ইংরেজি ২য়":"47","গণিত":"33","রসায়ন/ইতিহাস":"40","জীব":"52","পদার্থ":"29","কৃষি (ঐচ্ছিক)":"60","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"676","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"4","মন্তব্য":""},{"ক্রমিক":"20","নাম":"ফারুক মিয়া","রোল":"20","বিভাগ":"সাধারণ","কুরআন":"41","হাদিস":"33","আকাইদ":"45","আরবি ১ম":"33","আরবি ২য়":"5","বাংলা ১ম":"33","বাংলা ২য়":"22","ইংরেজি ১ম":"34","ইংরেজি ২য়":"38","গণিত":"16","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"447","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"29","মন্তব্য":""},{"ক্রমিক":"21","নাম":"আতিকা খাতুন","রোল":"21","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"22","নাম":"জাকিয়া খাতুন","রোল":"22","বিভাগ":"সাধারণ","কুরআন":"50","হাদিস":"62","আকাইদ":"60","আরবি ১ম":"34","আরবি ২য়":"38","বাংলা ১ম":"39","বাংলা ২য়":"42","ইংরেজি ১ম":"21","ইংরেজি ২য়":"10","গণিত":"10","রসায়ন/ইতিহাস":"38","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"68","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"555","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"10","মন্তব্য":""},{"ক্রমিক":"23","নাম":"তসলিম ইসলাম তুহিন","রোল":"23","বিভাগ":"সাধারণ","কুরআন":"51","হাদিস":"50","আকাইদ":"38","আরবি ১ম":"22","আরবি ২য়":"8","বাংলা ১ম":"33","বাংলা ২য়":"34","ইংরেজি ১ম":"37","ইংরেজি ২য়":"34","গণিত":"7","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"37","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"468","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"25","মন্তব্য":""},{"ক্রমিক":"24","নাম":"মুশফিকুর রহমান","রোল":"24","বিভাগ":"সাধারণ","কুরআন":"46","হাদিস":"53","আকাইদ":"35","আরবি ১ম":"24","আরবি ২য়":"3","বাংলা ১ম":"12","বাংলা ২য়":"43","ইংরেজি ১ম":"17","ইংরেজি ২য়":"3","গণিত":"10","রসায়ন/ইতিহাস":"22","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"37","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"386","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"39","মন্তব্য":""},{"ক্রমিক":"25","নাম":"আ. সালাম","রোল":"25","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"58","আকাইদ":"33","আরবি ১ম":"20","আরবি ২য়":"18","বাংলা ১ম":"22","বাংলা ২য়":"41","ইংরেজি ১ম":"37","ইংরেজি ২য়":"33","গণিত":"11","রসায়ন/ইতিহাস":"15","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"443","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"32","মন্তব্য":""},{"ক্রমিক":"26","নাম":"আল আমিন","রোল":"26","বিভাগ":"বিজ্ঞান","কুরআন":"36","হাদিস":"60","আকাইদ":"45","আরবি ১ম":"33","আরবি ২য়":"34","বাংলা ১ম":"37","বাংলা ২য়":"38","ইংরেজি ১ম":"17","ইংরেজি ২য়":"10","গণিত":"12","রসায়ন/ইতিহাস":"14","জীব":"28","পদার্থ":"6","কৃষি (ঐচ্ছিক)":"50","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"503","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"19","মন্তব্য":""},{"ক্রমিক":"27","নাম":"নাহিদ হাসান","রোল":"27","বিভাগ":"সাধারণ","কুরআন":"37","হাদিস":"60","আকাইদ":"36","আরবি ১ম":"33","আরবি ২য়":"9","বাংলা ১ম":"33","বাংলা ২য়":"49","ইংরেজি ১ম":"24","ইংরেজি ২য়":"17","গণিত":"13","রসায়ন/ইতিহাস":"22","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"447","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"30","মন্তব্য":""},{"ক্রমিক":"28","নাম":"ইতি খাতুন","রোল":"28","বিভাগ":"সাধারণ","কুরআন":"60","হাদিস":"60","আকাইদ":"53","আরবি ১ম":"33","আরবি ২য়":"10","বাংলা ১ম":"33","বাংলা ২য়":"26","ইংরেজি ১ম":"14","ইংরেজি ২য়":"5","গণিত":"5","রসায়ন/ইতিহাস":"20","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"70","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"470","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"24","মন্তব্য":""},{"ক্রমিক":"29","নাম":"মিম আক্তার","রোল":"29","বিভাগ":"সাধারণ","কুরআন":"41","হাদিস":"51","আকাইদ":"50","আরবি ১ম":"38","আরবি ২য়":"33","বাংলা ১ম":"43","বাংলা ২য়":"33","ইংরেজি ১ম":"21","ইংরেজি ২য়":"11","গণিত":"15","রসায়ন/ইতিহাস":"35","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"38","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"491","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"21","মন্তব্য":""},{"ক্রমিক":"30","নাম":"রেজাউল করিম","রোল":"30","বিভাগ":"সাধারণ","কুরআন":"34","হাদিস":"63","আকাইদ":"40","আরবি ১ম":"25","আরবি ২য়":"10","বাংলা ১ম":"35","বাংলা ২য়":"40","ইংরেজি ১ম":"39","ইংরেজি ২য়":"33","গণিত":"6","রসায়ন/ইতিহাস":"17","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"35","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"458","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"28","মন্তব্য":""},{"ক্রমিক":"31","নাম":"রুবিনা খাতুন","রোল":"31","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"32","নাম":"মোস্তাফিজুর রহমান","রোল":"32","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"33","আকাইদ":"38","আরবি ১ম":"23","আরবি ২য়":"10","বাংলা ১ম":"20","বাংলা ২য়":"33","ইংরেজি ১ম":"17","ইংরেজি ২য়":"2","গণিত":"4","রসায়ন/ইতিহাস":"27","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"361","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"43","মন্তব্য":""},{"ক্রমিক":"33","নাম":"ইশিতা খাতুন","রোল":"33","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"34","নাম":"সুমাইয়া","রোল":"34","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"35","নাম":"শাহাজাহান","রোল":"35","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"36","নাম":"ফাহিমা খাতুন","রোল":"36","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"45","আকাইদ":"40","আরবি ১ম":"27","আরবি ২য়":"14","বাংলা ১ম":"17","বাংলা ২য়":"33","ইংরেজি ১ম":"11","ইংরেজি ২য়":"1","গণিত":"5","রসায়ন/ইতিহাস":"22","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"35","তথ্য (লিখিত+২০)":"43","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"367","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"41","মন্তব্য":""},{"ক্রমিক":"37","নাম":"লিমা খাতুন","রোল":"37","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"38","নাম":"আরিফা খাতুন","রোল":"38","বিভাগ":"সাধারণ","কুরআন":"43","হাদিস":"56","আকাইদ":"50","আরবি ১ম":"34","আরবি ২য়":"34","বাংলা ১ম":"22","বাংলা ২য়":"50","ইংরেজি ১ম":"15","ইংরেজি ২য়":"4","গণিত":"9","রসায়ন/ইতিহাস":"22","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"461","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"26","মন্তব্য":""},{"ক্রমিক":"39","নাম":"আরিফবাবু","রোল":"39","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"36","আকাইদ":"33","আরবি ১ম":"29","আরবি ২য়":"8","বাংলা ১ম":"25","বাংলা ২য়":"17","ইংরেজি ১ম":"9","ইংরেজি ২য়":"3","গণিত":"9","রসায়ন/ইতিহাস":"21","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"336","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"47","মন্তব্য":""},{"ক্রমিক":"40","নাম":"রোকাইয়া খাতুন","রোল":"40","বিভাগ":"সাধারণ","কুরআন":"50","হাদিস":"70","আকাইদ":"55","আরবি ১ম":"36","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"47","ইংরেজি ১ম":"33","ইংরেজি ২য়":"20","গণিত":"33","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"38","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"563","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"9","মন্তব্য":""},{"ক্রমিক":"41","নাম":"মাসুদ রানা","রোল":"41","বিভাগ":"সাধারণ","কুরআন":"44","হাদিস":"50","আকাইদ":"35","আরবি ১ম":"25","আরবি ২য়":"20","বাংলা ১ম":"33","বাংলা ২য়":"44","ইংরেজি ১ম":"33","ইংরেজি ২য়":"22","গণিত":"9","রসায়ন/ইতিহাস":"15","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"445","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"31","মন্তব্য":""},{"ক্রমিক":"42","নাম":"ওসমানগণী","রোল":"42","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"50","আকাইদ":"37","আরবি ১ম":"20","আরবি ২য়":"8","বাংলা ১ম":"26","বাংলা ২য়":"35","ইংরেজি ১ম":"38","ইংরেজি ২য়":"33","গণিত":"20","রসায়ন/ইতিহাস":"35","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"42","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"459","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"27","মন্তব্য":""},{"ক্রমিক":"43","নাম":"সিয়াম হাসান","রোল":"43","বিভাগ":"সাধারণ","কুরআন":"40","হাদিস":"33","আকাইদ":"38","আরবি ১ম":"10","আরবি ২য়":"3","বাংলা ১ম":"22","বাংলা ২য়":"39","ইংরেজি ১ম":"13","ইংরেজি ২য়":"2","গণিত":"7","রসায়ন/ইতিহাস":"20","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"38","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"347","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"45","মন্তব্য":""},{"ক্রমিক":"44","নাম":"আবু বকর সিদ্দিক","রোল":"44","বিভাগ":"সাধারণ","কুরআন":"36","হাদিস":"45","আকাইদ":"35","আরবি ১ম":"33","আরবি ২য়":"12","বাংলা ১ম":"22","বাংলা ২য়":"33","ইংরেজি ১ম":"15","ইংরেজি ২য়":"4","গণিত":"19","রসায়ন/ইতিহাস":"17","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"40","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"391","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"38","মন্তব্য":""},{"ক্রমিক":"45","নাম":"কোহিনুর খাতুন","রোল":"45","বিভাগ":"সাধারণ","কুরআন":"47","হাদিস":"55","আকাইদ":"46","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"42","বাংলা ২য়":"44","ইংরেজি ১ম":"42","ইংরেজি ২য়":"42","গণিত":"5","রসায়ন/ইতিহাস":"36","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"55","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"564","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"8","মন্তব্য":""},{"ক্রমিক":"46","নাম":"হুমায়ুন কবির","রোল":"46","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"47","নাম":"সুলতানা খাতুন","রোল":"47","বিভাগ":"সাধারণ","কুরআন":"47","হাদিস":"52","আকাইদ":"50","আরবি ১ম":"26","আরবি ২য়":"20","বাংলা ১ম":"25","বাংলা ২য়":"42","ইংরেজি ১ম":"0","ইংরেজি ২য়":"2","গণিত":"6","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"48","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"433","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"34","মন্তব্য":""},{"ক্রমিক":"48","নাম":"হাবিবুর রহমান","রোল":"48","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"33","আকাইদ":"35","আরবি ১ম":"27","আরবি ২য়":"4","বাংলা ১ম":"15","বাংলা ২য়":"35","ইংরেজি ১ম":"3","ইংরেজি ২য়":"0","গণিত":"4","রসায়ন/ইতিহাস":"26","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"40","মোট নম্বর":"340","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"46","মন্তব্য":""},{"ক্রমিক":"49","নাম":"আতিকুর রহমান","রোল":"49","বিভাগ":"সাধারণ","কুরআন":"35","হাদিস":"48","আকাইদ":"33","আরবি ১ম":"33","আরবি ২য়":"5","বাংলা ১ম":"15","বাংলা ২য়":"33","ইংরেজি ১ম":"8","ইংরেজি ২য়":"0","গণিত":"9","রসায়ন/ইতিহাস":"20","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"365","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"42","মন্তব্য":""},{"ক্রমিক":"50","নাম":"নাহিদ হাসান","রোল":"50","বিভাগ":"সাধারণ","কুরআন":"40","হাদিস":"38","আকাইদ":"34","আরবি ১ম":"18","আরবি ২য়":"9","বাংলা ১ম":"14","বাংলা ২য়":"29","ইংরেজি ১ম":"9","ইংরেজি ২য়":"19","গণিত":"12","রসায়ন/ইতিহাস":"21","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"41","মোট নম্বর":"356","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"44","মন্তব্য":""},{"ক্রমিক":"51","নাম":"হোসেন আলি","রোল":"51","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"40","আকাইদ":"33","আরবি ১ম":"21","আরবি ২য়":"5","বাংলা ১ম":"15","বাংলা ২য়":"14","ইংরেজি ১ম":"2","ইংরেজি ২য়":"10","গণিত":"6","রসায়ন/ইতিহাস":"17","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"38","শারীরিক শিক্ষা (৫০)":"40","মোট নম্বর":"307","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"48","মন্তব্য":""},{"ক্রমিক":"52","নাম":"আবুল কালাম","রোল":"52","বিভাগ":"সাধারণ","কুরআন":"33","হাদিস":"33","আকাইদ":"33","আরবি ১ম":"20","আরবি ২য়":"4","বাংলা ১ম":"21","বাংলা ২য়":"21","ইংরেজি ১ম":"0","ইংরেজি ২য়":"1","গণিত":"0","রসায়ন/ইতিহাস":"13","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"33","তথ্য (লিখিত+২০)":"37","শারীরিক শিক্ষা (৫০)":"40","মোট নম্বর":"289","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"49","মন্তব্য":""},{"ক্রমিক":"53","নাম":"মনিরুজ্জামান","রোল":"53","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"54","নাম":"খাদিমুল ইসলাম","রোল":"54","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"55","নাম":"আখি আক্তার","রোল":"55","বিভাগ":"সাধারণ","কুরআন":"45","হাদিস":"52","আকাইদ":"50","আরবি ১ম":"33","আরবি ২য়":"33","বাংলা ১ম":"33","বাংলা ২য়":"27","ইংরেজি ১ম":"20","ইংরেজি ২য়":"6","গণিত":"14","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"40","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"473","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"23","মন্তব্য":""},{"ক্রমিক":"56","নাম":"ফারজানা আক্তার","রোল":"56","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"57","নাম":"মরিয়ম আক্তার","রোল":"57","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"58","নাম":"ছামছুন্নাহার","রোল":"58","বিভাগ":"সাধারণ","কুরআন":"45","হাদিস":"60","আকাইদ":"52","আরবি ১ম":"33","আরবি ২য়":"37","বাংলা ১ম":"40","বাংলা ২য়":"52","ইংরেজি ১ম":"25","ইংরেজি ২য়":"10","গণিত":"7","রসায়ন/ইতিহাস":"50","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"38","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"533","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"13","মন্তব্য":""},{"ক্রমিক":"59","নাম":"হাফছা খাতুন","রোল":"59","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"60","নাম":"নুরিজান্নাত খাতুন","রোল":"60","বিভাগ":"সাধারণ","কুরআন":"50","হাদিস":"65","আকাইদ":"58","আরবি ১ম":"64","আরবি ২য়":"45","বাংলা ১ম":"33","বাংলা ২য়":"41","ইংরেজি ১ম":"24","ইংরেজি ২য়":"8","গণিত":"17","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"50","তথ্য (লিখিত+২০)":"42","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"573","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"7","মন্তব্য":""},{"ক্রমিক":"61","নাম":"মাছুমা খাতুন","রোল":"61","বিভাগ":"সাধারণ","কুরআন":"","হাদিস":"","আকাইদ":"","আরবি ১ম":"","আরবি ২য়":"","বাংলা ১ম":"","বাংলা ২য়":"","ইংরেজি ১ম":"","ইংরেজি ২য়":"","গণিত":"","রসায়ন/ইতিহাস":"","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"","তথ্য (লিখিত+২০)":"","শারীরিক শিক্ষা (৫০)":"","মোট নম্বর":"","গ্রেড":"","GPA":"","মেধাক্রম":"","মন্তব্য":"অনুপস্থিত"},{"ক্রমিক":"62","নাম":"সুমাইয়া খাতুন","রোল":"62","বিভাগ":"সাধারণ","কুরআন":"40","হাদিস":"68","আকাইদ":"53","আরবি ১ম":"33","আরবি ২য়":"34","বাংলা ১ম":"26","বাংলা ২য়":"50","ইংরেজি ১ম":"11","ইংরেজি ২য়":"11","গণিত":"40","রসায়ন/ইতিহাস":"40","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"45","তথ্য (লিখিত+২০)":"39","শারীরিক শিক্ষা (৫০)":"43","মোট নম্বর":"533","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"14","মন্তব্য":""},{"ক্রমিক":"63","নাম":"ইয়াসমিন","রোল":"63","বিভাগ":"সাধারণ","কুরআন":"41","হাদিস":"51","আকাইদ":"50","আরবি ১ম":"40","আরবি ২য়":"40","বাংলা ১ম":"36","বাংলা ২য়":"40","ইংরেজি ১ম":"7","ইংরেজি ২য়":"14","গণিত":"33","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"48","তথ্য (লিখিত+২০)":"41","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"516","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"18","মন্তব্য":""},{"ক্রমিক":"64","নাম":"খাইরুল ইসলাম","রোল":"64","বিভাগ":"সাধারণ","কুরআন":"37","হাদিস":"33","আকাইদ":"40","আরবি ১ম":"22","আরবি ২য়":"5","বাংলা ১ম":"58","বাংলা ২য়":"58","ইংরেজি ১ম":"0","ইংরেজি ২য়":"3","গণিত":"9","রসায়ন/ইতিহাস":"33","জীব":"","পদার্থ":"","কৃষি (ঐচ্ছিক)":"38","তথ্য (লিখিত+২০)":"38","শারীরিক শিক্ষা (৫০)":"42","মোট নম্বর":"416","গ্রেড":"F","GPA":"0.00","মেধাক্রম":"36","মন্তব্য":""}]}};
+
+var CLASS_KEYS = ['4','5','6','7','8','9'];
+var CLASS_LABEL = {'4':'৪র্থ','5':'৫ম','6':'৬ষ্ঠ','7':'৭ম','8':'৮ম','9':'৯ম'};
+var META = {'ক্রমিক':1,'নাম':1,'শ্রেণি':1,'রোল':1,'বিভাগ':1,'মোট':1,'মোট নম্বর':1,'গ্রেড':1,'CGPA':1,'GPA':1,'মেধাক্রম':1,'মন্তব্য':1};
+var PAIRS = [['আরবি ১ম','আরবি ২য়'],['বাংলা ১ম','বাংলা ২য়'],['ইংরেজি ১ম','ইংরেজি ২য়'],['ইংরেজি ১ম','ইংরেজি ২য় (৫০)']];
+/* Classes 6-8: ইংরেজি ২য় full marks 50 (not 100), so English combined
+   is out of 150; other classes English combined is out of 200. */
+function isEnglish50(cls, sub){
+  return (cls === '6' || cls === '7' || cls === '8') && sub.indexOf('ইংরেজি ২য়') === 0;
+}
+function pairFullMarks(cls, pair){
+  return (pair[0] === 'ইংরেজি ১ম' && isEnglish50(cls, pair[1])) ? 150 : 200;
+}
+
+var state = { year:'2026', searchClass:'all', tableClass:'9', sort:'roll', current:null };
+
+function bn(v){
+  if(v === null || v === undefined || v === '') return '—';
+  return String(v).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; });
+}
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function headers(cls){ return DATA[cls].headers; }
+function students(cls){ return DATA[cls].students; }
+function subjects(cls){ return headers(cls).filter(function(h){ return !META[h]; }); }
+function totalKey(cls){ return headers(cls).indexOf('মোট নম্বর') >= 0 ? 'মোট নম্বর' : 'মোট'; }
+function gpaKey(cls){ return headers(cls).indexOf('GPA') >= 0 ? 'GPA' : 'CGPA'; }
+function isAbsent(s){ return (s['মন্তব্য'] || '') === 'অনুপস্থিত'; }
+function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+
+/* Pass mark: 33 normally; 17 for 50-mark subjects (তথ্য except class 7,
+   শারীরিক শিক্ষা, class-6 কৃষি, classes 6-8 ইংরেজি ২য়).
+   Two-paper subjects judged combined: pass 66 out of 200, except
+   classes 6-8 English pass 49.5 out of 150 (33%). */
+function passMark(cls, sub){
+  if(isEnglish50(cls, sub)) return 17;
+  if(sub.indexOf('শাঃ শিক্ষা') >= 0 || sub.indexOf('শারীরিক') >= 0) return 17;
+  if(cls === '6' && (sub.indexOf('কৃষি') >= 0 || sub === 'তথ্য')) return 17;
+  if(sub.indexOf('তথ্য') === 0 && cls !== '7') return 17;
+  return 33;
+}
+/* Full marks per subject: 100, except তথ্য 50 (class 7 তথ্য is out of 100,
+   marks there go above 50), শারীরিক শিক্ষা 50 in classes 6-9,
+   কৃষি 50 only in class 6 (100 in classes 7-9), and
+   ইংরেজি ২য় 50 in classes 6-8. Subject grade uses percent of this. */
+function fullMarks(cls, sub){
+  if(isEnglish50(cls, sub)) return 50;
+  if(sub.indexOf('শাঃ শিক্ষা') >= 0 || sub.indexOf('শারীরিক') >= 0) return 50;
+  if(cls === '6' && sub.indexOf('কৃষি') >= 0) return 50;
+  if(sub.indexOf('তথ্য') === 0 && cls !== '7') return 50;
+  return 100;
+}
+/* Subject grade by institution scale on percentage of full marks. */
+function subjectGrade(obtained, full){
+  if(obtained === null || !full) return '—';
+  var pct = obtained / full * 100;
+  if(pct >= 80) return 'A+';
+  if(pct >= 70) return 'A';
+  if(pct >= 60) return 'A-';
+  if(pct >= 50) return 'B';
+  if(pct >= 40) return 'C';
+  if(pct >= 33) return 'D';
+  return 'F';
+}
+function failSubjects(cls, s){
+  var fail = {}, subs = subjects(cls), paired = {};
+  PAIRS.forEach(function(p){
+    if(subs.indexOf(p[0]) >= 0 && subs.indexOf(p[1]) >= 0){
+      paired[p[0]] = 1; paired[p[1]] = 1;
+      var a = num(s[p[0]]), b = num(s[p[1]]);
+      if(a !== null && b !== null && (a + b) < pairFullMarks(cls, p) * 0.33){ fail[p[0]] = 1; fail[p[1]] = 1; }
+    }
+  });
+  subs.forEach(function(sub){
+    if(paired[sub]) return;
+    var v = num(s[sub]);
+    if(v !== null && v < passMark(cls, sub)) fail[sub] = 1;
+  });
+  return fail;
+}
+function resultBadge(cls, s){
+  if(isAbsent(s)) return '<span class="badge absent">অনুপস্থিত</span>';
+  return num(s[gpaKey(cls)]) > 0
+    ? '<span class="badge pass">উত্তীর্ণ</span>'
+    : '<span class="badge fail">অনুত্তীর্ণ</span>';
+}
+function classStats(cls){
+  var st = students(cls), present = 0, absent = 0, passAll = 0, topper = null;
+  st.forEach(function(s){
+    if(isAbsent(s)){ absent++; return; }
+    present++;
+    if(num(s[gpaKey(cls)]) > 0) passAll++;
+    if(String(s['মেধাক্রম']) === '1') topper = s;
+  });
+  return { total: st.length, present: present, absent: absent, passAll: passAll, topper: topper };
+}
+
+/* ---------------- chips ---------------- */
+function renderChips(elId, includeAll, active, onPick){
+  var el = document.getElementById(elId);
+  el.innerHTML = '';
+  var opts = (includeAll ? ['all'] : []).concat(CLASS_KEYS);
+  opts.forEach(function(k){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (k === active ? ' active' : '');
+    b.textContent = k === 'all' ? 'সব শ্রেণি' : CLASS_LABEL[k] + ' শ্রেণি';
+    b.addEventListener('click', function(){ onPick(k); });
+    el.appendChild(b);
+  });
+}
+
+/* ---------------- class summary cards ---------------- */
+function renderClassGrid(){
+  var grid = document.getElementById('classGrid');
+  grid.innerHTML = '';
+  CLASS_KEYS.forEach(function(cls){
+    var st = classStats(cls);
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'class-card';
+    card.innerHTML =
+      '<h3>' + CLASS_LABEL[cls] + ' শ্রেণি</h3>' +
+      '<div class="nums">' +
+        '<div><b>' + bn(st.total) + '</b><span>মোট শিক্ষার্থী</span></div>' +
+        '<div><b>' + bn(st.present) + '</b><span>উপস্থিত</span></div>' +
+        '<div><b>' + bn(st.absent) + '</b><span>অনুপস্থিত</span></div>' +
+        '<div><b>' + bn(st.passAll) + '</b><span>সব বিষয়ে উত্তীর্ণ</span></div>' +
+      '</div>' +
+      (st.topper
+        ? '<div class="topper"><b>মেধাক্রম ১:</b> ' + esc(st.topper['নাম']) +
+          ' (রোল ' + bn(st.topper['রোল']) + ', মোট ' + bn(st.topper[totalKey(cls)]) + ')</div>'
+        : (st.total === 0
+            ? '<div class="topper">এই শ্রেণির ডাটা এখনো আপলোড করা হয়নি।</div>'
+            : ''));
+    card.addEventListener('click', function(){
+      state.tableClass = cls;
+      renderTable();
+      document.getElementById('tableCard').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ---------------- search ---------------- */
+function normalizeDigits(str){
+  return String(str).replace(/[০-৯]/g, function(d){ return '০১২৩৪৫৬৭৮৯'.indexOf(d); });
+}
+function normalizeName(str){
+  return String(str).toLowerCase().replace(/[ঃ.\-]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function searchStudents(query){
+  var q = normalizeDigits(query).trim();
+  var qName = normalizeName(q);
+  var isRollQuery = /^[0-9]+$/.test(q);
+  var classes = state.searchClass === 'all' ? CLASS_KEYS : [state.searchClass];
+  var out = [];
+  var exactRoll = isRollQuery && classes.some(function(cls){
+    return students(cls).some(function(s){ return String(s['রোল']) === q; });
+  });
+  classes.forEach(function(cls){
+    students(cls).forEach(function(s, idx){
+      var match = false;
+      if(isRollQuery){
+        match = exactRoll
+          ? String(s['রোল']) === q
+          : String(s['রোল']).indexOf(q) === 0;
+      } else if(qName){
+        var name = normalizeName(s['নাম']);
+        match = name.indexOf(qName) >= 0 ||
+          qName.split(' ').every(function(tok){ return name.indexOf(tok) >= 0; });
+      }
+      if(match) out.push({ cls: cls, idx: idx, s: s });
+    });
+  });
+  return out;
+}
+function renderSearch(){
+  var input = document.getElementById('searchInput');
+  var meta = document.getElementById('searchMeta');
+  var box = document.getElementById('searchResults');
+  var q = input.value.trim();
+  box.innerHTML = '';
+  if(!q){
+    meta.textContent = state.searchClass === 'all'
+      ? 'সব শ্রেণির মোট ' + bn(CLASS_KEYS.reduce(function(a,c){ return a + students(c).length; }, 0)) + ' জন শিক্ষার্থীর মধ্যে খুঁজুন।'
+      : CLASS_LABEL[state.searchClass] + ' শ্রেণির ' + bn(students(state.searchClass).length) + ' জন শিক্ষার্থীর মধ্যে খুঁজুন।';
+    return [];
+  }
+  var found = searchStudents(q);
+  if(!found.length){
+    meta.textContent = '';
+    box.innerHTML = '<div class="empty">“' + esc(q) + '” নামে/রোলে কোনো শিক্ষার্থী পাওয়া যায়নি। নামের বানান বা শ্রেণি মিলিয়ে আবার দেখুন।</div>';
+    return found;
+  }
+  meta.textContent = bn(found.length) + ' জন শিক্ষার্থী পাওয়া গেছে — মার্কশিট দেখতে নামের ওপর চাপ দিন।';
+  found.slice(0, 60).forEach(function(r){
+    var s = r.s, cls = r.cls;
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'result-card';
+    var stats = isAbsent(s)
+      ? '<span class="badge absent">অনুপস্থিত</span>'
+      : '<span>মোট <b>' + bn(s[totalKey(cls)]) + '</b></span>' +
+        '<span>গ্রেড <b>' + esc(s['গ্রেড']) + '</b></span>' +
+        '<span>' + gpaKey(cls) + ' <b>' + bn(s[gpaKey(cls)]) + '</b></span>' +
+        '<span>মেধাক্রম <b>' + bn(s['মেধাক্রম']) + '</b></span>' + resultBadge(cls, s);
+    card.innerHTML =
+      '<div class="rname">' + esc(s['নাম']) + '</div>' +
+      '<div class="rmeta">' + CLASS_LABEL[cls] + ' শ্রেণি · রোল ' + bn(s['রোল']) +
+        (s['বিভাগ'] ? ' · ' + esc(s['বিভাগ']) + ' বিভাগ' : '') + '</div>' +
+      '<div class="rstats">' + stats + '</div>';
+    card.addEventListener('click', function(){ openMarksheet(cls, r.idx); });
+    box.appendChild(card);
+  });
+  if(found.length > 60){
+    var more = document.createElement('div');
+    more.className = 'empty';
+    more.textContent = 'আরও ' + bn(found.length - 60) + ' জন আছেন — নাম বা রোল আরও নির্দিষ্ট করে লিখুন।';
+    box.appendChild(more);
+  }
+  return found;
+}
+
+/* ---------------- full result table ---------------- */
+function renderTable(){
+  var cls = state.tableClass;
+  renderChips('tableChips', false, cls, function(k){ state.tableClass = k; renderTable(); });
+  document.getElementById('sortRoll').className = state.sort === 'roll' ? 'active' : '';
+  document.getElementById('sortMerit').className = state.sort === 'merit' ? 'active' : '';
+  document.getElementById('tableTitle').textContent =
+    CLASS_LABEL[cls] + ' শ্রেণির পূর্ণ ফলাফল — ' + bn(state.year);
+  document.getElementById('printExamLine').textContent =
+    'বার্ষিক পরীক্ষার ফলাফল-' + bn(state.year) + ' · ' + CLASS_LABEL[cls] + ' শ্রেণি';
+  var hasStudents = students(cls).length > 0;
+  ['tablePrintBtn', 'tableDownloadBtn', 'tableCsvBtn'].forEach(function(id){
+    document.getElementById(id).disabled = !hasStudents;
+  });
+
+  var st = classStats(cls);
+  document.getElementById('tableStats').innerHTML =
+    '<span>মোট শিক্ষার্থী <b>' + bn(st.total) + '</b></span>' +
+    '<span>উপস্থিত <b>' + bn(st.present) + '</b></span>' +
+    '<span>অনুপস্থিত <b>' + bn(st.absent) + '</b></span>' +
+    '<span>সব বিষয়ে উত্তীর্ণ <b>' + bn(st.passAll) + '</b></span>';
+
+  var subs = subjects(cls), tk = totalKey(cls), gk = gpaKey(cls);
+  var hasDivision = headers(cls).indexOf('বিভাগ') >= 0;
+
+  var rows = students(cls).map(function(s, idx){ return { s: s, idx: idx }; });
+  if(state.sort === 'merit'){
+    rows.sort(function(a, b){
+      var ma = num(a.s['মেধাক্রম']), mb = num(b.s['মেধাক্রম']);
+      if(ma === null && mb === null) return num(a.s['রোল']) - num(b.s['রোল']);
+      if(ma === null) return 1;
+      if(mb === null) return -1;
+      return ma - mb;
+    });
+  } else {
+    rows.sort(function(a, b){ return num(a.s['রোল']) - num(b.s['রোল']); });
+  }
+
+  var html = '<thead><tr><th>রোল</th><th class="name">নাম</th>';
+  if(hasDivision) html += '<th class="division">বিভাগ</th>';
+  subs.forEach(function(sub){ html += '<th class="subj">' + esc(sub) + '</th>'; });
+  html += '<th>মোট</th><th>গ্রেড</th><th>' + gk + '</th><th>মেধাক্রম</th><th class="comment">মন্তব্য</th></tr></thead><tbody>';
+
+  rows.forEach(function(r){
+    var s = r.s, absent = isAbsent(s), fail = absent ? {} : failSubjects(cls, s);
+    html += '<tr data-idx="' + r.idx + '"' + (absent ? ' class="absent-row"' : '') + '>';
+    html += '<td>' + bn(s['রোল']) + '</td><td class="name">' + esc(s['নাম']) + '</td>';
+    if(hasDivision) html += '<td class="division">' + esc(s['বিভাগ'] || '—') + '</td>';
+    subs.forEach(function(sub){
+      var v = s[sub];
+      html += '<td class="subj' + (fail[sub] ? ' fail-mark' : '') + '">' +
+        (v === '' || v == null ? '—' : bn(v)) + '</td>';
+    });
+    if(absent){
+      html += '<td>—</td><td>—</td><td>—</td><td>—</td>' +
+        '<td class="comment"><span class="badge absent">অনুপস্থিত</span></td>';
+    } else {
+      html += '<td><b>' + bn(s[tk]) + '</b></td>' +
+        '<td' + (s['গ্রেড'] === 'F' ? ' class="grade-f"' : '') + '>' + esc(s['গ্রেড']) + '</td>' +
+        '<td>' + bn(s[gk]) + '</td><td><b>' + bn(s['মেধাক্রম']) + '</b></td>' +
+        '<td class="comment">' + esc(s['মন্তব্য'] || '') + '</td>';
+    }
+    html += '</tr>';
+  });
+  if(!rows.length){
+    html += '<tr><td colspan="' + (subs.length + 7) + '">এই শ্রেণির ডাটা এখনো আপলোড করা হয়নি। ' +
+      'নিচের “নতুন বছরের ডাটাবেস আপলোড” অংশ থেকে ফাইল আপলোড করুন।</td></tr>';
+  }
+  html += '</tbody>';
+
+  var table = document.getElementById('resultTable');
+  table.innerHTML = html;
+  Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function(tr){
+    tr.addEventListener('click', function(){ openMarksheet(cls, +tr.getAttribute('data-idx')); });
+  });
+}
+
+/* ---------------- individual marksheet ---------------- */
+function marksheetHTML(cls, s){
+  var subs = subjects(cls), tk = totalKey(cls), gk = gpaKey(cls);
+  var absent = isAbsent(s), fail = absent ? {} : failSubjects(cls, s);
+  var passed = !absent && num(s[gpaKey(cls)]) > 0;
+
+  var rows = '', serial = 0, sumFull = 0;
+  subs.forEach(function(sub){
+    var v = s[sub];
+    if(!absent && (v === '' || v == null)) return; /* e.g. জীব/পদার্থ for general group */
+    serial++;
+    var full = fullMarks(cls, sub);
+    sumFull += full;
+    var grade = absent || v === '' || v == null ? '—' : subjectGrade(num(v), full);
+    rows += '<tr><td class="num">' + bn(serial) + '</td><td class="subj">' + esc(sub) + '</td>' +
+      '<td class="num">' + bn(full) + '</td>' +
+      '<td class="num' + (fail[sub] ? ' fail-mark' : '') + '">' +
+      (v === '' || v == null ? '—' : bn(v)) + '</td>' +
+      '<td class="grade' + (grade === 'F' ? ' grade-f' : '') + '">' + grade + '</td></tr>';
+  });
+
+  var info =
+    '<div><span class="k">শিক্ষার্থীর নাম</span><span class="v">' + esc(s['নাম']) + '</span></div>' +
+    '<div><span class="k">শ্রেণি</span><span class="v">' + CLASS_LABEL[cls] + ' শ্রেণি</span></div>' +
+    '<div><span class="k">রোল নম্বর</span><span class="v">' + bn(s['রোল']) + '</span></div>' +
+    (s['বিভাগ'] ? '<div><span class="k">বিভাগ</span><span class="v">' + esc(s['বিভাগ']) + '</span></div>' : '') +
+    '<div><span class="k">পরীক্ষা</span><span class="v">বার্ষিক পরীক্ষা-' + bn(state.year) + '</span></div>';
+
+  var summary = absent
+    ? '<div class="box"><div class="k">ফলাফল</div><div class="v red">অনুপস্থিত</div></div>' +
+      '<div class="box"><div class="k">মোট নম্বর</div><div class="v">—</div></div>' +
+      '<div class="box"><div class="k">গ্রেড</div><div class="v">—</div></div>' +
+      '<div class="box"><div class="k">মেধাক্রম</div><div class="v">—</div></div>'
+    : '<div class="box"><div class="k">মোট নম্বর</div><div class="v">' + bn(s[tk]) + '</div></div>' +
+      '<div class="box"><div class="k">গ্রেড</div><div class="v' + (s['গ্রেড'] === 'F' ? ' red' : '') + '">' + esc(s['গ্রেড']) + '</div></div>' +
+      '<div class="box"><div class="k">' + gk + '</div><div class="v' + (passed ? '' : ' red') + '">' + bn(s[gk]) + '</div></div>' +
+      '<div class="box"><div class="k">মেধাক্রম</div><div class="v">' + bn(s['মেধাক্রম']) + '</div></div>';
+
+  return '' +
+    '<div class="inst">' +
+      '<div class="est">স্থাপিত : ১৯৮০</div>' +
+      '<h2>ঘোগাদহ ঈদগাহ ওসমানিয়া দাখিল মাদ্রাসা</h2>' +
+      '<div class="exam">বার্ষিক পরীক্ষার ফলাফল-' + bn(state.year) + '</div>' +
+    '</div>' +
+    '<div class="doc-title">নম্বরপত্র (মার্কশিট)</div>' +
+    (absent ? '<div class="absent-banner">শিক্ষার্থী পরীক্ষায় অনুপস্থিত ছিলেন</div>' : '') +
+    '<div class="info">' + info + '</div>' +
+    '<table class="marks"><thead><tr><th>ক্রমিক</th><th>বিষয়</th><th>মোট নম্বর</th><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody>' +
+    (absent ? '' :
+      '<tfoot><tr><td colspan="2">সর্বমোট</td><td class="num">' + bn(sumFull) + '</td>' +
+      '<td class="num">' + bn(s[tk]) + '</td>' +
+      '<td class="grade' + (s['গ্রেড'] === 'F' ? ' grade-f' : '') + '">' + esc(s['গ্রেড']) + '</td></tr></tfoot>') +
+    '</table>' +
+    '<div class="summary">' + summary + '</div>' +
+    '<p class="note">৫০ নম্বরের বিষয়ে পাস ১৭, অন্য বিষয়ে পাস ৩৩। লাল নম্বর ফেল নির্দেশ করে।</p>' +
+    '<div class="signs"><div>শ্রেণি শিক্ষকের স্বাক্ষর</div><div>সুপারের স্বাক্ষর</div></div>';
+}
+function openMarksheet(cls, idx){
+  var s = students(cls)[idx];
+  state.current = { cls: cls, idx: idx };
+  document.getElementById('sheet').innerHTML = marksheetHTML(cls, s);
+  document.getElementById('sheetHint').textContent = '“সরাসরি প্রিন্ট করুন” চাপলেই শুধু মার্কশিটটা ছাপা হবে। “মার্কশিট ডাউনলোড” চাপলে মার্কশিটের ফাইল সেভ হবে — সেই ফাইল খুলেও প্রিন্ট করা যাবে।';
+  var overlay = document.getElementById('overlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeMarksheet(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  state.current = null;
+}
+function printMarksheet(){
+  if(!state.current) return;
+  window.print();
+}
+function downloadMarksheet(){
+  if(!state.current) return;
+  var cls = state.current.cls, s = students(cls)[state.current.idx];
+  var css = document.querySelector('style').textContent;
+  var doc = '<!doctype html><html lang="bn"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>মার্কশিট — ' + esc(s['নাম']) + '</title>' +
+    '<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">' +
+    '<style>' + css + '\nbody{background:#eef2ee;padding:18px 12px}' +
+    '\n.sheet-hint{color:#33503f}</style></head>' +
+    '<body>' +
+    '<div class="sheet-actions"><div class="group">' +
+    '<button class="btn solid" type="button" onclick="window.print()">সরাসরি প্রিন্ট করুন</button>' +
+    '</div></div>' +
+    '<p class="sheet-hint">প্রিন্ট বাটনে চাপলেই শুধু মার্কশিটটা ছাপা হবে।</p>' +
+    '<div class="sheet">' + marksheetHTML(cls, s) + '</div>' +
+    '</body></html>';
+  var blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'marksheet-class' + cls + '-roll' + s['রোল'] + '-' + state.year + '.html';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  /* Keep the object URL alive long enough for the download to start
+     on slower phones; revoking too early cancels the download. */
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 60000);
+  var hint = document.getElementById('sheetHint');
+  if(hint) hint.textContent = 'মার্কশিট ডাউনলোড হচ্ছে — ফাইলটি খুলে “সরাসরি প্রিন্ট করুন” চাপলেই ছাপা যাবে।';
+}
+
+/* ================= নতুন বছরের ডাটাবেস আপলোড ================= */
+/*UPLOAD-CORE-START*/
+function gradePoint(pct){
+  if(pct >= 80) return 5;
+  if(pct >= 70) return 4;
+  if(pct >= 60) return 3.5;
+  if(pct >= 50) return 3;
+  if(pct >= 40) return 2.5;
+  if(pct >= 33) return 2;
+  return 0;
+}
+function gradeFromGpa(gpa){
+  if(!gpa) return 'F';
+  if(gpa >= 5) return 'A+';
+  if(gpa >= 4) return 'A';
+  if(gpa >= 3.5) return 'A-';
+  if(gpa >= 3) return 'B';
+  if(gpa >= 2.5) return 'C';
+  return 'D';
+}
+/* Full marks for CGPA computation (Excel rules): তথ্য is out of 50 in
+   every class, শারীরিক/শাঃ শিক্ষা 50, class-6 কৃষি 50,
+   classes 6-8 ইংরেজি ২য় 50, rest 100. */
+function computeFullMarks(cls, sub){
+  if(isEnglish50(cls, sub)) return 50;
+  if(sub.indexOf('শাঃ শিক্ষা') >= 0 || sub.indexOf('শারীরিক') >= 0) return 50;
+  if(cls === '6' && sub.indexOf('কৃষি') >= 0) return 50;
+  if(sub.indexOf('তথ্য') === 0) return 50;
+  return 100;
+}
+/* marks: {subject: number|null}. Same rules as the 2026 sheets:
+   two-paper subjects combined as one (classes 6-8 English combined
+   percent = (ইংরেজি ১ম + ইংরেজি ২য়) / 150 * 100, pass at 49.5+);
+   classes 6-8 CGPA on the 9
+   compulsory subjects (কৃষি + শাঃ শিক্ষা excluded); class 9 কৃষি is
+   optional (only the point above 3.00 is added), শারীরিক counts, and
+   জীব/পদার্থ count only when the student has them (বিজ্ঞান বিভাগ).
+   Any compulsory subject below 33% => GPA 0.00, grade F. */
+function computeStudent(cls, subs, marks){
+  var groups = [], paired = {};
+  PAIRS.forEach(function(p){
+    if(subs.indexOf(p[0]) >= 0 && subs.indexOf(p[1]) >= 0){
+      paired[p[0]] = 1; paired[p[1]] = 1;
+      groups.push({ name: p[0], obtained: (marks[p[0]] || 0) + (marks[p[1]] || 0), full: pairFullMarks(cls, p) });
+    }
+  });
+  subs.forEach(function(sub){
+    if(paired[sub]) return;
+    groups.push({ name: sub, obtained: marks[sub], full: computeFullMarks(cls, sub) });
+  });
+  var hasBioPhysics = !(marks['জীব'] == null && marks['পদার্থ'] == null);
+  var comp = [], optional = [];
+  groups.forEach(function(g){
+    if(cls === '9' && (g.name === 'জীব' || g.name === 'পদার্থ') && !hasBioPhysics) return;
+    if((cls === '6' || cls === '7' || cls === '8') &&
+       (g.name.indexOf('কৃষি') >= 0 || g.name.indexOf('শাঃ শিক্ষা') >= 0)) return;
+    if(cls === '9' && g.name.indexOf('কৃষি') >= 0){ optional.push(g); return; }
+    comp.push(g);
+  });
+  var total = 0;
+  subs.forEach(function(sub){ if(marks[sub] != null) total += marks[sub]; });
+  var failed = comp.some(function(g){
+    return g.obtained == null || (g.obtained / g.full * 100) < 33;
+  });
+  var gpa = 0;
+  if(!failed && comp.length){
+    var pts = 0;
+    comp.forEach(function(g){ pts += gradePoint(g.obtained / g.full * 100); });
+    optional.forEach(function(g){
+      if(g.obtained != null) pts += Math.max(0, gradePoint(g.obtained / g.full * 100) - 3);
+    });
+    gpa = Math.min(5, pts / comp.length);
+  }
+  return { total: total, gpa: gpa, grade: gradeFromGpa(gpa), passed: !failed };
+}
+
+function toEnglishDigits(str){
+  return String(str == null ? '' : str).replace(/[০-৯]/g, function(d){
+    return '০১২৩৪৫৬৭৮৯'.indexOf(d);
+  });
+}
+function fmtNum(n){
+  if(n == null) return '';
+  var r = Math.round(n * 100) / 100;
+  return String(r);
+}
+
+/* ---------- CSV parsing ---------- */
+function parseCSV(text){
+  text = String(text).replace(/^\uFEFF/, '');
+  var firstLine = (text.split(/\r\n|\r|\n/).filter(function(l){ return l.trim(); })[0]) || '';
+  var counts = { ',': 0, ';': 0, '\t': 0 };
+  firstLine.split('').forEach(function(ch){ if(counts.hasOwnProperty(ch)) counts[ch]++; });
+  var delim = ',';
+  if(counts[';'] > counts[delim]) delim = ';';
+  if(counts['\t'] > counts[delim]) delim = '\t';
+  var rows = [], row = [], cell = '', inQuotes = false, i, ch;
+  for(i = 0; i < text.length; i++){
+    ch = text[i];
+    if(inQuotes){
+      if(ch === '"'){
+        if(text[i + 1] === '"'){ cell += '"'; i++; }
+        else inQuotes = false;
+      } else cell += ch;
+    } else if(ch === '"'){
+      inQuotes = true;
+    } else if(ch === delim){
+      row.push(cell); cell = '';
+    } else if(ch === '\n' || ch === '\r'){
+      if(ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      rows.push(row); row = [];
+    } else cell += ch;
+  }
+  if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+/* ---------- XLSX parsing (unzip + sheet XML, no library) ---------- */
+function decodeXmlEntities(s){
+  return String(s)
+    .replace(/&#x([0-9a-fA-F]+);/g, function(m, h){ return String.fromCodePoint(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function(m, d){ return String.fromCodePoint(parseInt(d, 10)); })
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+function xmlTextOf(fragment){
+  var out = '', m, re = /<t[^>]*>([\s\S]*?)<\/t>/g;
+  while((m = re.exec(fragment)) !== null) out += decodeXmlEntities(m[1]);
+  return out;
+}
+function columnIndex(letters){
+  var n = 0;
+  for(var i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+  return n - 1;
+}
+function unzipEntryText(buf, view, entry){
+  var local = entry.localOffset;
+  var nameLen = view.getUint16(local + 26, true);
+  var extraLen = view.getUint16(local + 28, true);
+  var start = local + 30 + nameLen + extraLen;
+  var comp = buf.slice(start, start + entry.compSize);
+  var done = function(ab){ return new TextDecoder('utf-8').decode(ab); };
+  if(entry.method === 0) return Promise.resolve(done(comp));
+  if(entry.method !== 8 || typeof DecompressionStream === 'undefined'){
+    return Promise.reject(new Error('এই ব্রাউজারে Excel (.xlsx) ফাইল পড়া যাচ্ছে না। ফাইলটি CSV হিসেবে সেভ করে আপলোড করুন, অথবা অন্য ব্রাউজার (Chrome) ব্যবহার করুন।'));
+  }
+  var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Response(stream).arrayBuffer().then(done);
+}
+function parseXLSX(buf){
+  var view = new DataView(buf);
+  var eocd = -1;
+  for(var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--){
+    if(view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) return Promise.reject(new Error('ফাইলটি ঠিকমতো Excel (.xlsx) ফাইল মনে হচ্ছে না। Excel থেকে .xlsx বা CSV হিসেবে সেভ করে আবার আপলোড করুন।'));
+  var count = view.getUint16(eocd + 10, true);
+  var cd = view.getUint32(eocd + 16, true);
+  var entries = {}, pos = cd, decoder = new TextDecoder('utf-8');
+  for(var n = 0; n < count && pos + 46 <= buf.byteLength; n++){
+    if(view.getUint32(pos, true) !== 0x02014b50) break;
+    var nameLen = view.getUint16(pos + 28, true);
+    var extraLen = view.getUint16(pos + 30, true);
+    var commentLen = view.getUint16(pos + 32, true);
+    var name = decoder.decode(new Uint8Array(buf, pos + 46, nameLen));
+    entries[name] = {
+      method: view.getUint16(pos + 10, true),
+      compSize: view.getUint32(pos + 20, true),
+      localOffset: view.getUint32(pos + 42, true)
+    };
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  var sharedPromise = entries['xl/sharedStrings.xml']
+    ? unzipEntryText(buf, view, entries['xl/sharedStrings.xml']).then(function(xml){
+        var list = [], m, re = /<si>([\s\S]*?)<\/si>/g;
+        while((m = re.exec(xml)) !== null) list.push(xmlTextOf(m[1]));
+        return list;
+      })
+    : Promise.resolve([]);
+  var sheetPathPromise = Promise.resolve('xl/worksheets/sheet1.xml');
+  if(entries['xl/workbook.xml'] && entries['xl/_rels/workbook.xml.rels']){
+    sheetPathPromise = Promise.all([
+      unzipEntryText(buf, view, entries['xl/workbook.xml']),
+      unzipEntryText(buf, view, entries['xl/_rels/workbook.xml.rels'])
+    ]).then(function(parts){
+      var sheetMatch = /<sheet[^>]*r:id="([^"]+)"/.exec(parts[0]) ||
+                       /<sheet[^>]*id="([^"]+)"/.exec(parts[0]);
+      if(!sheetMatch) return 'xl/worksheets/sheet1.xml';
+      var relRe = /<Relationship[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g, m;
+      while((m = relRe.exec(parts[1])) !== null){
+        if(m[1] === sheetMatch[1]){
+          var target = decodeXmlEntities(m[2]).replace(/^\//, '');
+          return target.indexOf('xl/') === 0 ? target : 'xl/' + target;
+        }
+      }
+      return 'xl/worksheets/sheet1.xml';
+    });
+  }
+  return Promise.all([sharedPromise, sheetPathPromise]).then(function(parts){
+    var shared = parts[0], sheetPath = parts[1];
+    if(!entries[sheetPath]){
+      var fallback = Object.keys(entries).filter(function(k){
+        return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);
+      })[0];
+      if(!fallback) throw new Error('Excel ফাইলের ভিতরে কোনো শিট পাওয়া যায়নি।');
+      sheetPath = fallback;
+    }
+    return unzipEntryText(buf, view, entries[sheetPath]).then(function(xml){
+      var rows = [], rowMatch, rowRe = /<row[^>]*>([\s\S]*?)<\/row>/g;
+      while((rowMatch = rowRe.exec(xml)) !== null){
+        var cells = [], cellMatch;
+        var cellRe = /<c\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+        while((cellMatch = cellRe.exec(rowMatch[1])) !== null){
+          var attrs = cellMatch[1], inner = cellMatch[2] || '';
+          var ref = /r="([A-Z]+)\d+"/.exec(attrs);
+          var type = /t="([^"]+)"/.exec(attrs);
+          var value = '';
+          var vMatch = /<v>([\s\S]*?)<\/v>/.exec(inner);
+          if(type && type[1] === 'inlineStr') value = xmlTextOf(inner);
+          else if(vMatch){
+            value = decodeXmlEntities(vMatch[1]);
+            if(type && type[1] === 's') value = shared[parseInt(value, 10)] || '';
+          }
+          var idx = ref ? columnIndex(ref[1]) : cells.length;
+          while(cells.length < idx) cells.push('');
+          cells[idx] = value;
+        }
+        rows.push(cells);
+      }
+      return rows;
+    });
+  });
+}
+
+/* ---------- uploaded rows -> class data (same shape as 2026 data) ---------- */
+function normalizeHeader(h){
+  return String(h == null ? '' : h).replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function rowsToClassData(cls, baseHeaders, rows){
+  var subs = baseHeaders.filter(function(h){ return !META[h]; });
+  var nameAliases = ['নাম', 'শিক্ষার্থীর নাম', 'name', 'student name'];
+  var rollAliases = ['রোল', 'রোল নম্বর', 'roll', 'roll no', 'roll number'];
+  var ignoreHeaders = ['ক্রমিক', 'শ্রেণি', 'মোট', 'মোট নম্বর', 'গ্রেড', 'cgpa', 'gpa', 'মেধাক্রম'];
+  var headerRow = -1, colMap = null, warnings = [];
+  for(var r = 0; r < Math.min(rows.length, 15); r++){
+    var cells = (rows[r] || []).map(normalizeHeader);
+    var lower = cells.map(function(c){ return c.toLowerCase(); });
+    var hasName = lower.some(function(c){ return nameAliases.indexOf(c) >= 0; });
+    var hasRoll = lower.some(function(c){ return rollAliases.indexOf(c) >= 0; });
+    if(hasName && hasRoll){ headerRow = r; break; }
+  }
+  if(headerRow < 0){
+    throw new Error('ফাইলে হেডার সারি পাওয়া যায়নি। প্রথম সারিতে কলামের নাম থাকতে হবে: নাম, রোল, তারপর বিষয়গুলোর নাম (' +
+      subs.join(', ') + ')। টেমপ্লেট ডাউনলোড করে সেটিতেই নম্বর বসালে সবচেয়ে নিরাপদ।');
+  }
+  colMap = {};
+  (rows[headerRow] || []).forEach(function(raw, idx){
+    var h = normalizeHeader(raw), low = h.toLowerCase();
+    if(!h) return;
+    if(nameAliases.indexOf(low) >= 0) colMap['নাম'] = idx;
+    else if(rollAliases.indexOf(low) >= 0) colMap['রোল'] = idx;
+    else if(h === 'বিভাগ') colMap['বিভাগ'] = idx;
+    else if(h === 'মন্তব্য') colMap['মন্তব্য'] = idx;
+    else if(subs.indexOf(h) >= 0) colMap[h] = idx;
+    else if(ignoreHeaders.indexOf(low) >= 0) { /* result columns are recomputed */ }
+    else warnings.push('“' + h + '” কলামটি চেনা যায়নি — সেটি বাদ দেওয়া হয়েছে।');
+  });
+  var missing = subs.filter(function(sub){ return colMap[sub] === undefined; });
+  if(missing.length){
+    throw new Error('এই বিষয়ের কলাম ফাইলে পাওয়া যায়নি: ' + missing.join(', ') +
+      '। ' + CLASS_LABEL[cls] + ' শ্রেণির টেমপ্লেটের হেডার হুবহু রাখুন, তারপর আবার আপলোড করুন।');
+  }
+  var errors = [], students = [], seenRolls = {}, skippedNoName = 0;
+  for(var i = headerRow + 1; i < rows.length; i++){
+    var rowCells = rows[i] || [];
+    var get = function(key){
+      var idx = colMap[key];
+      return idx === undefined ? '' : String(rowCells[idx] == null ? '' : rowCells[idx]).trim();
+    };
+    var name = get('নাম');
+    var allEmpty = rowCells.every(function(c){ return String(c == null ? '' : c).trim() === ''; });
+    if(allEmpty) continue;
+    if(!name){ skippedNoName++; continue; }
+    var rollText = toEnglishDigits(get('রোল')).replace(/\.0+$/, '');
+    var roll = parseInt(rollText, 10);
+    if(!rollText || isNaN(roll) || roll <= 0 || String(roll) !== rollText.replace(/^0+(?=\d)/, '')){
+      errors.push('সারি ' + (i + 1) + ' (“' + name + '”): রোল ঠিক নেই — “' + get('রোল') + '”। রোল শুধু সংখ্যায় লিখুন।');
+      continue;
+    }
+    if(seenRolls[roll]){
+      errors.push('রোল ' + bn(roll) + ' দুইবার আছে (“' + seenRolls[roll] + '” ও “' + name + '”)। প্রত্যেকের রোল আলাদা হতে হবে।');
+      continue;
+    }
+    seenRolls[roll] = name;
+    var marks = {}, rowOk = true;
+    subs.forEach(function(sub){
+      var raw = get(sub);
+      var cleaned = toEnglishDigits(raw).trim();
+      if(cleaned === '' || cleaned === '-' || cleaned === 'অনুপস্থিত' ||
+         cleaned.toLowerCase() === 'absent'){
+        marks[sub] = null;
+        return;
+      }
+      var value = Number(cleaned);
+      if(isNaN(value) || value < 0){
+        errors.push('সারি ' + (i + 1) + ' (“' + name + '”), “' + sub + '” কলামে নম্বর ঠিক নেই: “' + raw + '”। শুধু সংখ্যা লিখুন, অনুপস্থিত হলে ঘর খালি রাখুন।');
+        rowOk = false;
+        marks[sub] = null;
+        return;
+      }
+      marks[sub] = value;
+    });
+    if(!rowOk) continue;
+    var comment = get('মন্তব্য');
+    var absent = subs.every(function(sub){ return marks[sub] === null; }) ||
+                 comment === 'অনুপস্থিত';
+    var division = get('বিভাগ');
+    if(cls === '9' && !division){
+      division = (marks['জীব'] != null || marks['পদার্থ'] != null) ? 'বিজ্ঞান' : 'সাধারণ';
+    }
+    students.push({
+      name: name, roll: roll, marks: marks, absent: absent,
+      division: division, comment: absent ? 'অনুপস্থিত' : comment,
+      result: absent ? null : computeStudent(cls, subs, marks)
+    });
+  }
+  if(errors.length){
+    throw new Error(errors.slice(0, 8).join('\n') +
+      (errors.length > 8 ? '\nআরও ' + bn(errors.length - 8) + 'টি ভুল আছে।' : '') +
+      '\nভুলগুলো ঠিক করে আবার আপলোড করুন — আগের ডাটা বদলায়নি।');
+  }
+  if(!students.length){
+    throw new Error('ফাইলে কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি। হেডারের নিচে নাম, রোল ও নম্বর বসিয়ে আবার আপলোড করুন।');
+  }
+  if(skippedNoName){
+    warnings.push(bn(skippedNoName) + 'টি সারিতে নাম ছিল না — সেগুলো বাদ দেওয়া হয়েছে।');
+  }
+  /* Merit: pass-all first by total, then failed by total;
+     equal totals broken by higher CGPA, then lower roll. Unique ranks. */
+  var present = students.filter(function(s){ return !s.absent; });
+  present.slice().sort(function(a, b){
+    if(a.result.passed !== b.result.passed) return a.result.passed ? -1 : 1;
+    if(b.result.total !== a.result.total) return b.result.total - a.result.total;
+    if(b.result.gpa !== a.result.gpa) return b.result.gpa - a.result.gpa;
+    return a.roll - b.roll;
+  }).forEach(function(s, idx){ s.merit = idx + 1; });
+
+  var tk = baseHeaders.indexOf('মোট নম্বর') >= 0 ? 'মোট নম্বর' : 'মোট';
+  var gk = baseHeaders.indexOf('GPA') >= 0 ? 'GPA' : 'CGPA';
+  var outStudents = students.map(function(s, idx){
+    var obj = {};
+    baseHeaders.forEach(function(h){
+      if(h === 'ক্রমিক') obj[h] = String(idx + 1);
+      else if(h === 'নাম') obj[h] = s.name;
+      else if(h === 'শ্রেণি') obj[h] = CLASS_LABEL[cls];
+      else if(h === 'রোল') obj[h] = String(s.roll);
+      else if(h === 'বিভাগ') obj[h] = s.division;
+      else if(h === tk) obj[h] = s.absent ? '' : fmtNum(s.result.total);
+      else if(h === 'গ্রেড') obj[h] = s.absent ? '' : s.result.grade;
+      else if(h === gk) obj[h] = s.absent ? '' : s.result.gpa.toFixed(2);
+      else if(h === 'মেধাক্রম') obj[h] = s.absent ? '' : String(s.merit);
+      else if(h === 'মন্তব্য') obj[h] = s.comment;
+      else obj[h] = s.marks[h] == null ? '' : fmtNum(s.marks[h]);
+    });
+    return obj;
+  });
+  return {
+    data: { headers: baseHeaders.slice(), students: outStudents },
+    warnings: warnings,
+    stats: {
+      total: students.length,
+      present: present.length,
+      absent: students.length - present.length,
+      passed: present.filter(function(s){ return s.result.passed; }).length
+    }
+  };
+}
+/*UPLOAD-CORE-END*/
+
+/* ---------- year selection + uploaded data storage ---------- */
+var BASE_YEAR = '2026';
+var BASE_DATA = DATA;
+var UPLOAD_KEY = 'geodm1980-uploaded-results-v1';
+var uploads = {};
+try {
+  var savedUploads = window.localStorage.getItem(UPLOAD_KEY);
+  if(savedUploads) uploads = JSON.parse(savedUploads) || {};
+} catch(e) { uploads = {}; }
+
+function persistUploads(){
+  try {
+    window.localStorage.setItem(UPLOAD_KEY, JSON.stringify(uploads));
+    return true;
+  } catch(e) { return false; }
+}
+function availableYears(){
+  var years = Object.keys(uploads).filter(function(y){ return y !== BASE_YEAR; })
+    .sort(function(a, b){ return (+a) - (+b); });
+  return [BASE_YEAR].concat(years);
+}
+function buildYearData(year){
+  if(year === BASE_YEAR) return BASE_DATA;
+  var out = {};
+  CLASS_KEYS.forEach(function(cls){
+    out[cls] = (uploads[year] && uploads[year][cls])
+      ? uploads[year][cls]
+      : { headers: BASE_DATA[cls].headers, students: [] };
+  });
+  return out;
+}
+function renderYearChips(){
+  var el = document.getElementById('yearChips');
+  el.innerHTML = '';
+  availableYears().forEach(function(year){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (year === state.year ? ' active' : '');
+    b.textContent = bn(year) + ' সাল';
+    b.addEventListener('click', function(){ applyYear(year); });
+    el.appendChild(b);
+  });
+}
+function applyYear(year){
+  state.year = year;
+  DATA = buildYearData(year);
+  document.getElementById('examPill').textContent =
+    'বার্ষিক পরীক্ষার ফলাফল-' + bn(year);
+  document.getElementById('footerText').textContent =
+    'geodm1980 — ঘোগাদহ ঈদগাহ ওসমানিয়া দাখিল মাদ্রাসা, বার্ষিক পরীক্ষার ফলাফল-' + bn(year);
+  renderYearChips();
+  renderSearchChips();
+  renderClassGrid();
+  renderTable();
+  renderSearch();
+  renderUploadList();
+}
+
+/* ---------- template download ---------- */
+function downloadBlob(content, type, filename){
+  var blob = new Blob([content], { type: type });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 60000);
+}
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function templateHeaders(cls){
+  var subs = BASE_DATA[cls].headers.filter(function(h){ return !META[h]; });
+  return ['নাম', 'রোল'].concat(cls === '9' ? ['বিভাগ'] : []).concat(subs);
+}
+function downloadTemplate(){
+  var cls = document.getElementById('upClass').value;
+  var csv = '\uFEFF' + templateHeaders(cls).map(csvCell).join(',') + '\r\n';
+  downloadBlob(csv, 'text/csv;charset=utf-8', 'template-class-' + cls + '.csv');
+  setUploadStatus('success', CLASS_LABEL[cls] + ' শ্রেণির টেমপ্লেট ডাউনলোড হচ্ছে। ' +
+    'Excel-এ খুলে নাম, রোল ও বিষয়ভিত্তিক নম্বর বসান, তারপর ফাইলটি এখানে আপলোড করুন। ' +
+    'মোট, গ্রেড, CGPA/GPA ও মেধাক্রম নিজে নিজে হিসাব হবে।');
+}
+
+/* ---------- upload handling ---------- */
+function setUploadStatus(kind, message){
+  var el = document.getElementById('uploadStatus');
+  el.className = 'upload-status ' + kind;
+  el.textContent = message;
+  el.style.display = message ? 'block' : 'none';
+}
+function handleUpload(){
+  var yearRaw = toEnglishDigits(document.getElementById('upYear').value).trim();
+  var cls = document.getElementById('upClass').value;
+  var fileInput = document.getElementById('upFile');
+  var file = fileInput.files && fileInput.files[0];
+  if(!/^\d{4}$/.test(yearRaw) || +yearRaw < 2000 || +yearRaw > 2100){
+    setUploadStatus('error', 'বছর ঠিকমতো লিখুন — যেমন ২০২৭ বা 2027।');
+    return;
+  }
+  if(yearRaw === BASE_YEAR){
+    setUploadStatus('error', bn(BASE_YEAR) + ' সালের ডাটা আগে থেকেই সাইটে আছে। নতুন বছরের সাল দিন — যেমন ' +
+      bn(+BASE_YEAR + 1) + '।');
+    return;
+  }
+  if(!file){
+    setUploadStatus('error', 'আগে Excel (.xlsx) বা CSV ফাইলটি বেছে নিন, তারপর “আপলোড করে রেজাল্ট তৈরি করুন” চাপুন।');
+    return;
+  }
+  var lowerName = file.name.toLowerCase();
+  if(lowerName.slice(-4) === '.xls'){
+    setUploadStatus('error', 'পুরনো .xls ফাইল পড়া যাবে না। Excel-এ ফাইলটি খুলে “Save As” দিয়ে .xlsx বা CSV হিসেবে সেভ করে আপলোড করুন।');
+    return;
+  }
+  setUploadStatus('info', 'ফাইল পড়া হচ্ছে…');
+  file.arrayBuffer().then(function(buf){
+    var bytes = new Uint8Array(buf);
+    var isZip = bytes.length > 2 && bytes[0] === 0x50 && bytes[1] === 0x4B;
+    if(isZip || lowerName.slice(-5) === '.xlsx') return parseXLSX(buf);
+    return parseCSV(new TextDecoder('utf-8').decode(buf));
+  }).then(function(rows){
+    var result = rowsToClassData(cls, BASE_DATA[cls].headers, rows);
+    if(!uploads[yearRaw]) uploads[yearRaw] = {};
+    var replaced = !!uploads[yearRaw][cls];
+    uploads[yearRaw][cls] = result.data;
+    var saved = persistUploads();
+    state.tableClass = cls;
+    applyYear(yearRaw);
+    var msg = bn(yearRaw) + ' সালের ' + CLASS_LABEL[cls] + ' শ্রেণির রেজাল্ট তৈরি হয়ে গেছে' +
+      (replaced ? ' (আগের আপলোড করা ডাটা বদলে গেছে)' : '') + '। মোট শিক্ষার্থী ' +
+      bn(result.stats.total) + ' জন, উপস্থিত ' + bn(result.stats.present) +
+      ' জন, অনুপস্থিত ' + bn(result.stats.absent) + ' জন, সব বিষয়ে উত্তীর্ণ ' +
+      bn(result.stats.passed) + ' জন। নিচে পূর্ণ রেজাল্ট শিট দেখা যাচ্ছে; ওপর থেকে নাম/রোল খুঁজে মার্কশিটও বের করা যাবে।';
+    if(result.warnings.length) msg += '\n' + result.warnings.join('\n');
+    if(!saved){
+      msg += '\nসতর্কতা: এই ব্রাউজারে ডাটা সেভ করা যায়নি — পেজ বন্ধ করলে আপলোড করা ডাটা থাকবে না।';
+    }
+    setUploadStatus('success', msg);
+    document.getElementById('tableCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }).catch(function(err){
+    setUploadStatus('error', err && err.message ? err.message :
+      'ফাইলটি পড়া যায়নি। Excel (.xlsx) বা CSV ফাইল দিয়ে আবার চেষ্টা করুন।');
+  });
+}
+function renderUploadList(){
+  var box = document.getElementById('uploadList');
+  var years = Object.keys(uploads).sort(function(a, b){ return (+a) - (+b); });
+  var items = [];
+  years.forEach(function(year){
+    CLASS_KEYS.forEach(function(cls){
+      if(uploads[year] && uploads[year][cls]){
+        items.push({ year: year, cls: cls, count: uploads[year][cls].students.length });
+      }
+    });
+  });
+  if(!items.length){
+    box.innerHTML = '<p class="upload-empty">এখনো কোনো নতুন বছরের ডাটা আপলোড করা হয়নি। ' +
+      bn(BASE_YEAR) + ' সালের ডাটা ওপরে বছর বেছে দেখা যাচ্ছে।</p>';
+    return;
+  }
+  box.innerHTML = '<h3>আপলোড করা ডাটা (এই ডিভাইসে সেভ আছে)</h3>';
+  items.forEach(function(item){
+    var row = document.createElement('div');
+    row.className = 'upload-item';
+    var label = document.createElement('span');
+    label.textContent = bn(item.year) + ' সাল · ' + CLASS_LABEL[item.cls] +
+      ' শ্রেণি · ' + bn(item.count) + ' জন শিক্ষার্থী';
+    var viewBtn = document.createElement('button');
+    viewBtn.type = 'button';
+    viewBtn.className = 'btn small';
+    viewBtn.textContent = 'দেখুন';
+    viewBtn.addEventListener('click', function(){
+      state.tableClass = item.cls;
+      applyYear(item.year);
+      document.getElementById('tableCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn small danger';
+    delBtn.textContent = 'মুছুন';
+    delBtn.addEventListener('click', function(){
+      if(delBtn.getAttribute('data-confirm') !== '1'){
+        delBtn.setAttribute('data-confirm', '1');
+        delBtn.textContent = 'নিশ্চিত মুছুন?';
+        setTimeout(function(){
+          delBtn.removeAttribute('data-confirm');
+          delBtn.textContent = 'মুছুন';
+        }, 4000);
+        return;
+      }
+      delete uploads[item.year][item.cls];
+      if(!Object.keys(uploads[item.year]).length) delete uploads[item.year];
+      persistUploads();
+      applyYear(uploads[state.year] || state.year === BASE_YEAR ? state.year : BASE_YEAR);
+      setUploadStatus('success', bn(item.year) + ' সালের ' + CLASS_LABEL[item.cls] +
+        ' শ্রেণির আপলোড করা ডাটা মুছে ফেলা হয়েছে।');
+    });
+    var actions = document.createElement('span');
+    actions.className = 'upload-item-actions';
+    actions.appendChild(viewBtn);
+    actions.appendChild(delBtn);
+    row.appendChild(label);
+    row.appendChild(actions);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- full class result sheet: print + download ---------- */
+function sortedClassRows(cls){
+  var rows = students(cls).map(function(s, idx){ return { s: s, idx: idx }; });
+  if(state.sort === 'merit'){
+    rows.sort(function(a, b){
+      var ma = num(a.s['মেধাক্রম']), mb = num(b.s['মেধাক্রম']);
+      if(ma === null && mb === null) return num(a.s['রোল']) - num(b.s['রোল']);
+      if(ma === null) return 1;
+      if(mb === null) return -1;
+      return ma - mb;
+    });
+  } else {
+    rows.sort(function(a, b){ return num(a.s['রোল']) - num(b.s['রোল']); });
+  }
+  return rows;
+}
+function printClassSheet(){
+  if(!students(state.tableClass).length) return;
+  document.body.classList.add('print-class');
+  var cleanup = function(){ document.body.classList.remove('print-class'); };
+  window.addEventListener('afterprint', cleanup, { once: true });
+  window.print();
+  setTimeout(cleanup, 1000);
+}
+function downloadClassSheetHTML(){
+  var cls = state.tableClass;
+  if(!students(cls).length) return;
+  var css = document.querySelector('style').textContent;
+  var title = CLASS_LABEL[cls] + ' শ্রেণির পূর্ণ ফলাফল — ' + bn(state.year);
+  var doc = '<!doctype html><html lang="bn"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>' + esc(title) + '</title>' +
+    '<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">' +
+    '<style>' + css +
+    '\nbody{background:#eef2ee;padding:16px 12px}' +
+    '\n.standalone-card{max-width:none;margin:0 auto}' +
+    '\n.print-head{display:block}' +
+    '\n.table-scroll{overflow-x:auto}' +
+    '\ntable.result .subj,table.result .division,table.result .comment{display:table-cell}' +
+    '\n@page{size:A4 landscape;margin:8mm}' +
+    '\n@media print{.sheet-actions{display:none !important}body{background:#fff;padding:0}' +
+    'section.card{box-shadow:none;border:none;padding:0}' +
+    'table.result{font-size:10.5px}table.result th,table.result td{padding:3px 2px}' +
+    '.table-scroll{overflow:visible;border:none}}' +
+    '</style></head><body>' +
+    '<div class="sheet-actions"><div class="group">' +
+    '<button class="btn solid" type="button" onclick="window.print()">সরাসরি প্রিন্ট করুন</button>' +
+    '</div></div>' +
+    '<section class="card standalone-card">' +
+    document.getElementById('printHead').outerHTML +
+    '<h2>' + esc(title) + '</h2>' +
+    '<div class="stats-row">' + document.getElementById('tableStats').innerHTML + '</div>' +
+    '<div class="table-scroll"><table class="result">' +
+    document.getElementById('resultTable').innerHTML +
+    '</table></div>' +
+    '<p class="legend"><span class="fail-mark">লাল নম্বর</span> = ফেল। ৫০ নম্বরের বিষয়ে পাস ১৭, অন্য বিষয়ে পাস ৩৩।</p>' +
+    '</section></body></html>';
+  downloadBlob(doc, 'text/html;charset=utf-8',
+    'result-sheet-class' + cls + '-' + state.year + '.html');
+}
+function downloadClassSheetCSV(){
+  var cls = state.tableClass;
+  if(!students(cls).length) return;
+  var subs = subjects(cls), tk = totalKey(cls), gk = gpaKey(cls);
+  var hasDivision = headers(cls).indexOf('বিভাগ') >= 0;
+  var head = ['রোল', 'নাম'].concat(hasDivision ? ['বিভাগ'] : [])
+    .concat(subs).concat(['মোট', 'গ্রেড', gk, 'মেধাক্রম', 'মন্তব্য']);
+  var lines = [head.map(csvCell).join(',')];
+  sortedClassRows(cls).forEach(function(r){
+    var s = r.s;
+    var cells = [s['রোল'], s['নাম']];
+    if(hasDivision) cells.push(s['বিভাগ'] || '');
+    subs.forEach(function(sub){ cells.push(s[sub] == null ? '' : s[sub]); });
+    cells.push(s[tk] || '', s['গ্রেড'] || '', s[gk] || '', s['মেধাক্রম'] || '', s['মন্তব্য'] || '');
+    lines.push(cells.map(csvCell).join(','));
+  });
+  downloadBlob('\uFEFF' + lines.join('\r\n') + '\r\n', 'text/csv;charset=utf-8',
+    'result-sheet-class' + cls + '-' + state.year + '.csv');
+}
+
+/* ---------------- wiring ---------------- */
+function renderSearchChips(){
+  renderChips('searchChips', true, state.searchClass, function(k){
+    state.searchClass = k;
+    renderSearchChips();
+    renderSearch();
+  });
+}
+applyYear(state.year);
+
+var searchInput = document.getElementById('searchInput');
+var debounce = null;
+searchInput.addEventListener('input', function(){
+  clearTimeout(debounce);
+  debounce = setTimeout(renderSearch, 180);
+});
+document.getElementById('searchForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var found = renderSearch();
+  if(found.length === 1){
+    openMarksheet(found[0].cls, found[0].idx);
+  } else if(found.length > 1){
+    document.getElementById('searchResults').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+document.getElementById('goUploadBtn').addEventListener('click', function(){
+  document.getElementById('uploadCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('templateBtn').addEventListener('click', downloadTemplate);
+document.getElementById('uploadBtn').addEventListener('click', handleUpload);
+document.getElementById('upFile').addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  document.getElementById('uploadFileName').textContent = f
+    ? 'বেছে নেওয়া ফাইল: ' + f.name + ' — এবার “আপলোড করে রেজাল্ট তৈরি করুন” চাপুন।'
+    : '';
+});
+document.getElementById('tablePrintBtn').addEventListener('click', printClassSheet);
+document.getElementById('tableDownloadBtn').addEventListener('click', downloadClassSheetHTML);
+document.getElementById('tableCsvBtn').addEventListener('click', downloadClassSheetCSV);
+document.getElementById('sortRoll').addEventListener('click', function(){ state.sort = 'roll'; renderTable(); });
+document.getElementById('sortMerit').addEventListener('click', function(){ state.sort = 'merit'; renderTable(); });
+document.getElementById('closeBtn').addEventListener('click', closeMarksheet);
+document.getElementById('printBtn').addEventListener('click', printMarksheet);
+document.getElementById('downloadBtn').addEventListener('click', downloadMarksheet);
+document.getElementById('overlay').addEventListener('click', function(e){
+  if(e.target === this) closeMarksheet();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeMarksheet();
+});
+</script>
+</body>
+</html>
